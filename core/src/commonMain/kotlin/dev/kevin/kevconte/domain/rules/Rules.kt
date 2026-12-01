@@ -1,168 +1,119 @@
 package dev.kevin.kevconte.domain.rules
 
-import dev.kevin.kevconte.domain.model.Blocker
-import dev.kevin.kevconte.domain.model.Bus
-import dev.kevin.kevconte.domain.model.Cell
-import dev.kevin.kevconte.domain.model.Dest
-import dev.kevin.kevconte.domain.model.Docked
+import dev.kevin.kevconte.domain.model.Contradiction
 import dev.kevin.kevconte.domain.model.GameState
 import dev.kevin.kevconte.domain.model.Level
-import dev.kevin.kevconte.domain.model.LossReason
-import dev.kevin.kevconte.domain.model.MoveEvent
 import dev.kevin.kevconte.domain.model.MoveResult
+import dev.kevin.kevconte.domain.model.Panel
 import dev.kevin.kevconte.domain.model.Status
+import dev.kevin.kevconte.domain.model.Story
+import dev.kevin.kevconte.domain.model.TellResult
+import dev.kevin.kevconte.domain.model.ThingKind
 
 /**
- * Règles de la gare.
- *  - Un minibus sort s'il a la voie libre devant lui jusqu'au bord de la cour ; il se range à quai.
- *  - Le voyageur en tête de file monte dans un minibus à quai de sa destination (le plus rempli d'abord).
- *  - Un minibus plein s'en va et libère sa place.
- *  - Gagné quand la file est vide ; perdu quand le quai est plein et que personne ne peut monter.
+ * Règles du conte.
+ *  - On échange deux vignettes (sauf les clouées).
+ *  - Le temps ne recule pas : un objet « à sens unique » (soleil, canari, mangue…) ne revient jamais à un état
+ *    antérieur. Deux vignettes où un même objet est dans des états différents sont donc ordonnées.
+ *  - « Raconter » : si l'ordre est juste, le conte se joue ; sinon le griot s'arrête à la première vignette
+ *    qui contredit une vignette précédente, et dit pourquoi.
  */
 object Rules {
-    const val MAX_BUSES = 60
+    /** Piste du ciel ; les autres pistes sont les index des objets de la vignette. */
+    const val SKY = -1
 
     fun initial(level: Level): GameState {
-        require(level.buses.size <= MAX_BUSES) { "Trop de minibus" }
-        val yard = if (level.buses.isEmpty()) 0L else (1L shl level.buses.size) - 1
-        val start = GameState(level, yard, List(level.slots) { null }, 0, Status.PLAYING)
-        return if (level.queue.isEmpty()) start.copy(status = Status.WON) else start
+        require(
+            level.start.sorted() ==
+                level.story.panels.indices
+                    .toList(),
+        ) { "Ordre de départ invalide" }
+        require(level.pinned.all { it in level.start.indices && level.start[it] == it }) { "Clou mal placé" }
+        return GameState(level, level.start)
     }
 
-    /** Ce qui bloque le minibus [busId], ou `null` s'il a la voie libre. */
-    fun blocker(
+    fun swap(
         state: GameState,
-        busId: Int,
-    ): Blocker? {
-        val level = state.level
-        val bus = level.buses[busId]
-        val front = bus.front()
-        var x = front.x + bus.dir.dx
-        var y = front.y + bus.dir.dy
-        while (x in 0 until level.width && y in 0 until level.height) {
-            val cell = Cell(x, y)
-            if (cell in level.blocks) return Blocker.ByStall(cell)
-            val other = busAt(state, cell)
-            if (other != null) return Blocker.ByBus(other)
-            x += bus.dir.dx
-            y += bus.dir.dy
-        }
-        return null
-    }
-
-    fun canExit(
-        state: GameState,
-        busId: Int,
-    ): Boolean = state.inYard(busId) && blocker(state, busId) == null
-
-    /** Minibus de la cour qui peuvent sortir maintenant. */
-    fun exitable(state: GameState): List<Int> =
-        state.level.buses.indices
-            .filter { canExit(state, it) }
-
-    fun busAt(
-        state: GameState,
-        cell: Cell,
-    ): Int? =
-        state.level.buses
-            .firstOrNull { state.inYard(it.id) && covers(it, cell) }
-            ?.id
-
-    private fun covers(
-        bus: Bus,
-        cell: Cell,
-    ): Boolean =
-        if (bus.dir.horizontal) {
-            cell.y == bus.y && cell.x >= bus.x && cell.x < bus.x + bus.len
-        } else {
-            cell.x == bus.x && cell.y >= bus.y && cell.y < bus.y + bus.len
-        }
-
-    /** Le joueur touche le minibus [busId]. */
-    fun tap(
-        state: GameState,
-        busId: Int,
-    ): MoveResult {
-        if (state.status != Status.PLAYING || busId !in state.level.buses.indices || !state.inYard(busId)) return MoveResult.Ignored
-        blocker(state, busId)?.let { return MoveResult.Blocked(busId, it) }
-        val slot = state.quay.indexOfFirst { it == null }
-        if (slot < 0) return MoveResult.Ignored
-        val events = ArrayList<MoveEvent>()
-        val quay = state.quay.toMutableList()
-        quay[slot] = Docked(busId, 0)
-        events += MoveEvent.Exited(busId, slot)
-        val yard = state.yard and (1L shl busId).inv()
-        val served = board(state.level, quay, state.served, events)
-        val next = GameState(state.level, yard, quay, served, Status.PLAYING)
-        return MoveResult.Moved(conclude(next), events)
-    }
-
-    /** Fait monter les voyageurs tant que la tête de file trouve son minibus ; renvoie le nouveau compte. */
-    private fun board(
-        level: Level,
-        quay: MutableList<Docked?>,
         from: Int,
-        events: MutableList<MoveEvent>,
-    ): Int {
-        var served = from
-        while (served < level.queue.size) {
-            val slot = boardingSlot(level, quay, level.queue[served])
-            if (slot < 0) break
-            val docked = quay[slot] ?: break
-            val bus = level.buses[docked.busId]
-            events += MoveEvent.Boarded(served, bus.id, docked.boarded)
-            served++
-            if (docked.boarded + 1 == bus.seats) {
-                quay[slot] = null
-                events += MoveEvent.Departed(bus.id, slot)
-            } else {
-                quay[slot] = docked.copy(boarded = docked.boarded + 1)
-            }
-        }
-        return served
+        to: Int,
+    ): MoveResult {
+        val slots = state.order.indices
+        if (state.status != Status.PLAYING || from == to || from !in slots || to !in slots) return MoveResult.Ignored
+        if (from in state.level.pinned) return MoveResult.Pinned(from)
+        if (to in state.level.pinned) return MoveResult.Pinned(to)
+        val order = state.order.toMutableList()
+        order[from] = state.order[to]
+        order[to] = state.order[from]
+        return MoveResult.Moved(state.copy(order = order), from, to)
     }
 
-    /** Place du minibus à quai où monte un voyageur pour [dest] : le plus rempli, puis la place la plus à gauche. */
-    fun boardingSlot(
-        level: Level,
-        quay: List<Docked?>,
-        dest: Dest,
-    ): Int {
-        var best = -1
-        var bestBoarded = -1
-        quay.forEachIndexed { i, d ->
-            if (d != null && level.buses[d.busId].dest == dest && d.boarded > bestBoarded) {
-                best = i
-                bestBoarded = d.boarded
-            }
-        }
-        return best
+    fun tell(state: GameState): TellResult {
+        if (state.status != Status.PLAYING) return TellResult.Ignored
+        val first = firstContradiction(state.level.story, state.order) ?: return TellResult.Right(state.copy(status = Status.TELLING))
+        return TellResult.Wrong(first)
     }
 
-    private fun conclude(state: GameState): GameState =
-        when {
-            state.served == state.level.queue.size -> state.copy(status = Status.WON)
-            state.freeSlots == 0 -> state.copy(status = Status.LOST, loss = LossReason.QUAY_FULL)
-            exitable(state).isEmpty() -> state.copy(status = Status.LOST, loss = LossReason.STUCK)
-            else -> state
-        }
+    /** Fin du conte raconté : la partie est gagnée. */
+    fun finish(state: GameState): GameState = if (state.status == Status.TELLING) state.copy(status = Status.WON) else state
 
-    /** Un niveau est cohérent si chaque destination a autant de voyageurs que de places. */
-    fun validate(level: Level): String? {
-        val seats = level.buses.groupBy { it.dest }.mapValues { (_, b) -> b.sumOf { it.seats } }
-        val travelers = level.queue.groupingBy { it }.eachCount()
-        val occupied = HashSet<Cell>()
-        for (bus in level.buses) {
-            for (c in bus.cells()) {
-                if (c.x !in 0 until level.width || c.y !in 0 until level.height) return "Minibus ${bus.id} hors de la cour"
-                if (c in level.blocks || !occupied.add(c)) return "Case ${c.x},${c.y} occupée deux fois"
+    /** État de chaque piste « à sens unique » d'une vignette : le ciel, puis les objets. */
+    fun facts(panel: Panel): Map<Int, Pair<ThingKind, Int>> {
+        val map = LinkedHashMap<Int, Pair<ThingKind, Int>>()
+        map[SKY] = ThingKind.SOLEIL to panel.sky
+        panel.things.forEachIndexed { i, t -> if (t.kind.monotone) map[i] = t.kind to t.state }
+        return map
+    }
+
+    /**
+     * Si la vignette [a] doit venir après [b] : première piste commune où [a] est plus avancée.
+     * Renvoie la piste, ou `null` si rien ne les ordonne dans ce sens.
+     */
+    fun after(
+        a: Panel,
+        b: Panel,
+    ): Int? {
+        val fb = facts(b)
+        return facts(a).entries.firstOrNull { (track, f) -> fb[track]?.let { it.first == f.first && it.second < f.second } == true }?.key
+    }
+
+    /** Toutes les paires de cases dans le mauvais ordre que les vignettes prouvent, de la plus proche du début à la plus loin. */
+    fun contradictions(
+        story: Story,
+        order: List<Int>,
+    ): List<Contradiction> {
+        val list = ArrayList<Contradiction>()
+        for (late in order.indices) {
+            for (early in late - 1 downTo 0) {
+                val a = story.panels[order[early]]
+                val b = story.panels[order[late]]
+                val track = after(a, b) ?: continue
+                val (kind, high) = facts(a).getValue(track)
+                list += Contradiction(early, late, track, kind, high, facts(b).getValue(track).second)
             }
         }
+        return list
+    }
+
+    /** La première chose qui cloche en lisant les cases dans l'ordre : là où le griot s'arrête. */
+    fun firstContradiction(
+        story: Story,
+        order: List<Int>,
+    ): Contradiction? = contradictions(story, order).firstOrNull()
+
+    /** Un conte est jouable s'il a 3 à 8 vignettes, des objets de même nature d'une vignette à l'autre, et des états valides. */
+    fun validate(story: Story): String? {
+        val first = story.panels.firstOrNull() ?: return "Conte vide"
+        val kinds = first.things.map { it.kind }
         return when {
-            level.buses.withIndex().any { (i, b) -> b.id != i } -> "Identifiants de minibus désordonnés"
-            seats != travelers -> "Places et voyageurs ne correspondent pas"
-            level.slots < 1 -> "Aucune place à quai"
+            story.size !in MIN_PANELS..Level.MAX_PANELS -> "Nombre de vignettes hors limites"
+            story.panels.any { p -> p.things.map { it.kind } != kinds } -> "Objets différents d'une vignette à l'autre"
+            story.panels.any { it.sky !in ThingKind.SOLEIL.states.indices } -> "Ciel invalide"
+            story.panels.any { p -> p.things.any { it.state !in it.kind.states.indices } } -> "État d'objet invalide"
+            story.panels.any { p -> p.actors.any { it.x !in 0f..1f } || p.things.any { it.x !in 0f..1f } } -> "Position hors de la vignette"
+            story.panels.any { it.caption.isBlank() } -> "Vignette sans phrase"
             else -> null
         }
     }
+
+    const val MIN_PANELS = 3
 }

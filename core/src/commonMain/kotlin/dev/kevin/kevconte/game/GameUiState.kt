@@ -2,12 +2,11 @@ package dev.kevin.kevconte.game
 
 import dev.kevin.kevconte.domain.campaign.Feature
 import dev.kevin.kevconte.domain.campaign.Lesson
-import dev.kevin.kevconte.domain.model.Blocker
+import dev.kevin.kevconte.domain.model.Contradiction
 import dev.kevin.kevconte.domain.model.GameState
-import dev.kevin.kevconte.domain.model.LossReason
 import dev.kevin.kevconte.domain.session.Hint
 
-/** Ce qu'on joue : un niveau de la route, ou le départ du jour. */
+/** Ce qu'on joue : un niveau de la route, ou le conte du jour. */
 sealed interface GameMode {
     data class Route(
         val number: Int,
@@ -30,23 +29,38 @@ sealed interface Overlay {
         val title: Int,
         /** Niveaux restants avant le prochain coffre (route seulement). */
         val toChest: Int,
-        /** Gare dont le coffre vient de s'ouvrir, ou -1. */
+        /** Veillée dont le coffre vient de s'ouvrir, ou -1. */
         val chest: Int,
         /** Nouveauté qui arrive au niveau suivant. */
         val unlocks: Feature?,
-        /** Série de jours après ce départ du jour, ou 0 sur la route. */
+        /** Série de jours après ce conte du jour, ou 0 sur la route. */
         val streak: Int,
+        /** Titre du conte et sa chute, rappelés dans la fenêtre. */
+        val story: String,
+        val chute: String,
     ) : Overlay
 
+    /** Le griot s'est arrêté : ce qui cloche, et la règle oubliée. */
     data class Lost(
-        val reason: LossReason,
+        val contradiction: Contradiction,
     ) : Overlay
 }
 
-/** Un minibus touché alors qu'il est bloqué : l'écran montre par quoi. */
-data class BlockedTap(
-    val busId: Int,
-    val by: Blocker,
+/** Ce que la main du tutoriel montre. */
+sealed interface Pointer {
+    /** Le bouton « Raconter ». */
+    data object Tell : Pointer
+
+    /** Glisser l'image de la case [from] sur la case [to]. */
+    data class Drag(
+        val from: Int,
+        val to: Int,
+    ) : Pointer
+}
+
+/** Une image clouée touchée : l'écran la fait trembler et le dit. */
+data class PinnedTap(
+    val slot: Int,
     /** Change à chaque toucher, pour rejouer l'effet. */
     val stamp: Int,
 )
@@ -55,22 +69,37 @@ data class GameUiState(
     val mode: GameMode,
     val game: GameState,
     val canUndo: Boolean = false,
-    /** La position ne peut plus être gagnée : le bouton Annuler se signale. */
-    val deadEnd: Boolean = false,
+    /** Case choisie d'un premier toucher (le second toucher échange). */
+    val selected: Int? = null,
     val hint: Hint? = null,
-    val blocked: BlockedTap? = null,
+    /** Les deux images fautives du dernier récit raté, montrées jusqu'au prochain échange. */
+    val clash: Contradiction? = null,
+    val pinned: PinnedTap? = null,
     val lesson: Lesson? = null,
-    /** Minibus montré par la main du tutoriel. */
-    val pointAt: Int? = null,
+    val pointAt: Pointer? = null,
     val overlay: Overlay = Overlay.None,
     /** Prochaine nouveauté de la route, annoncée sous le plateau. */
     val upcoming: Feature? = null,
 )
 
 sealed interface GameEvent {
-    data class BusTapped(
-        val busId: Int,
+    /** Toucher une case : choisir l'image, ou l'échanger avec celle déjà choisie. */
+    data class SlotTapped(
+        val slot: Int,
     ) : GameEvent
+
+    /** Une image commence à être glissée depuis la case [slot]. */
+    data class DragStarted(
+        val slot: Int,
+    ) : GameEvent
+
+    /** Une image glissée depuis [from] est lâchée sur [to] (`null` : hors de la grille). */
+    data class Dropped(
+        val from: Int,
+        val to: Int?,
+    ) : GameEvent
+
+    data object TellClicked : GameEvent
 
     data object UndoClicked : GameEvent
 
@@ -84,6 +113,9 @@ sealed interface GameEvent {
 
     data object HintDismissed : GameEvent
 
+    /** Après un récit raté : on referme la fenêtre pour corriger (les images fautives restent signalées). */
+    data object FixClicked : GameEvent
+
     /** Gérés par l'écran (navigation) : niveau suivant et retour à l'accueil. */
     data object NextClicked : GameEvent
 
@@ -92,14 +124,19 @@ sealed interface GameEvent {
 
 /** Sons et vibrations du plateau (fournis par l'appli, muets en test). */
 interface BoardFeedback {
-    fun exit()
+    fun deal()
 
-    /** Un voyageur s'assoit ; [step] monte à chaque voyageur du même minibus. */
-    fun hop(step: Int)
+    fun pick()
 
-    fun depart()
+    fun swap()
 
-    fun blocked()
+    fun pinned()
+
+    /** Le griot raconte l'image [step] (une note plus haute à chaque image). */
+    fun tell(step: Int)
+
+    /** Fin du récit : la chute tombe ([right]) ou le griot s'arrête net. */
+    fun told(right: Boolean)
 
     fun undo()
 
@@ -110,13 +147,17 @@ interface BoardFeedback {
     fun lose()
 
     object Silent : BoardFeedback {
-        override fun exit() = Unit
+        override fun deal() = Unit
 
-        override fun hop(step: Int) = Unit
+        override fun pick() = Unit
 
-        override fun depart() = Unit
+        override fun swap() = Unit
 
-        override fun blocked() = Unit
+        override fun pinned() = Unit
+
+        override fun tell(step: Int) = Unit
+
+        override fun told(right: Boolean) = Unit
 
         override fun undo() = Unit
 

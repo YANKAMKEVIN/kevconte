@@ -27,7 +27,6 @@ import dev.kevin.kevconte.presentation.navigation.Route
 import dev.kevin.kevconte.presentation.settings.SettingsEvent
 import dev.kevin.kevconte.presentation.settings.SettingsViewModel
 import dev.kevin.kevconte.scene.Timing
-import kotlinx.coroutines.Dispatchers
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -59,13 +58,12 @@ class ViewModelsTest {
                 feedback = feedback,
                 timing = Timing.INSTANT,
                 clock = clock::now,
-                solver = Dispatchers.Unconfined,
             )
         return GameViewModel(mode, deps, navigator, feedback, clock)
     }
 
     @Test
-    fun `l'accueil d'un nouveau joueur propose le niveau 1 et ferme le depart du jour`() =
+    fun `l'accueil d'un nouveau joueur propose le conte 1 et ferme le conte du jour`() =
         withMain {
             val vm = home(FakeProgressRepository())
             val s = vm.state.value
@@ -114,7 +112,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `une serie interrompue retombe a zero et le depart du jour gagne se ferme`() =
+    fun `une serie interrompue retombe a zero et le conte du jour gagne se ferme`() =
         withMain {
             val broken = home(FakeProgressRepository(Progress(level = 9, daily = DailyProgress(lastWin = day - 3, streak = 5))))
             assertEquals(0, broken.state.value.streak)
@@ -148,7 +146,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `le carnet tamponne les gares finies et montre la gare en cours`() =
+    fun `le recueil ouvre les coffres des veillees finies et montre la veillee en cours`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 14, stars = List(13) { 3 }, daily = DailyProgress(bestStreak = 6)))
             navigator.open(Route.Album)
@@ -158,6 +156,8 @@ class ViewModelsTest {
             assertTrue(s.stages[0].stamped)
             assertEquals(30, s.stages[0].stars)
             assertEquals(3, s.stages[1].won)
+            assertEquals(Campaign.TALES.subList(10, 13).map { it.title }, s.stages[1].titles)
+            assertEquals(10, s.stages[0].titles.size)
             assertTrue(s.stages[1].current)
             assertFalse(s.stages[1].stamped)
             assertEquals(0, s.stages[2].won)
@@ -169,7 +169,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `apres la route le carnet compte les niveaux en plus`() =
+    fun `apres la route le recueil compte les contes en plus`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 64, stars = List(63) { 1 }))
             val s = AlbumViewModel(ObserveProgressUseCase(repo), navigator).state.value
@@ -178,14 +178,14 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `gagner le niveau 1 puis suivant ouvre le niveau 2 a la place`() =
+    fun `gagner le conte 1 puis suivant ouvre le conte 2 a la place`() =
         withMain {
             val repo = FakeProgressRepository()
             val sounds = RecordingSounds()
             navigator.open(Route.Game(GameMode.Route(1)))
             val vm = game(repo, GameMode.Route(1), sounds)
             assertTrue(vm.now() >= 0)
-            vm.onEvent(GameEvent.BusTapped(0))
+            vm.onEvent(GameEvent.TellClicked)
             val won = assertIs<Overlay.Won>(vm.state.value.overlay)
             assertEquals(3, won.stars)
             assertEquals(2, repo.progress.value.level)
@@ -206,13 +206,13 @@ class ViewModelsTest {
             assertEquals(Overlay.Pause, vm.state.value.overlay)
             vm.onBack()
             assertEquals(Overlay.None, vm.state.value.overlay)
-            vm.onEvent(GameEvent.BusTapped(0))
+            vm.onEvent(GameEvent.TellClicked)
             vm.onBack()
             assertEquals(Route.Home, navigator.current)
         }
 
     @Test
-    fun `accueil depuis la pause et suite du depart du jour ramenent a l'accueil`() =
+    fun `accueil depuis la pause et suite du conte du jour ramenent a l'accueil`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 9))
             navigator.open(Route.Game(GameMode.Daily(day)))

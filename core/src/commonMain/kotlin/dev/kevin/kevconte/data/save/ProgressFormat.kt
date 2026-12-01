@@ -24,7 +24,10 @@ object ProgressFormat : SaveFormat<Progress> {
     override val migrations: Map<Int, (JsonObject) -> JsonObject> = emptyMap()
 
     private const val MAX_LEVEL = 100_000L
-    private const val MAX_MOVES = 60
+
+    /** Un échange s'écrit `de * 8 + vers` : de 0 à 63. */
+    private const val MAX_CODE = 64
+    private const val MAX_MOVES = 400
     private const val MAX_COUNT = 9_999L
     private const val MAX_DAY = 1_000_000L
     private const val MAX_WRITES = 1_000_000_000_000L
@@ -66,13 +69,17 @@ object ProgressFormat : SaveFormat<Progress> {
 
     private fun run(e: JsonElement?): SavedRun? {
         val o = e as? JsonObject ?: return null
-        val moves = (o["moves"] as? JsonArray)?.mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { id -> id in 0 until MAX_MOVES } }
-        if (moves.isNullOrEmpty() || moves.size > MAX_MOVES) return null
+        val moves =
+            (o["moves"] as? JsonArray)
+                .orEmpty()
+                .mapNotNull { Lenient.integer(it)?.toInt()?.takeIf { id -> id in 0 until MAX_CODE } }
+        if (moves.size > MAX_MOVES) return null
         return SavedRun(
             moves = moves,
             undos = Lenient.int(o["undos"], 0, MAX_COUNT, 0).toInt(),
             hints = Lenient.int(o["hints"], 0, MAX_COUNT, 0).toInt(),
-        )
+            fails = Lenient.int(o["fails"], 0, MAX_COUNT, 0).toInt(),
+        ).takeIf { it.started }
     }
 
     override fun encode(data: Progress): String =
@@ -107,5 +114,6 @@ object ProgressFormat : SaveFormat<Progress> {
             put("moves", buildJsonArray { run.moves.forEach { add(JsonPrimitive(it)) } })
             put("undos", run.undos)
             put("hints", run.hints)
+            put("fails", run.fails)
         }
 }

@@ -28,7 +28,7 @@ class AppControllerTest {
             }
             assertTrue(controller.isLoaded)
             assertEquals(Sounds.ALL.size - 1, sounds.loaded.size)
-            assertEquals("files/sons/sortie.wav", sounds.loaded[Sounds.EXIT]?.decodeToString())
+            assertEquals("files/sons/chute.wav", sounds.loaded[Sounds.CHUTE]?.decodeToString())
         }
 
     @Test
@@ -55,11 +55,14 @@ class AppControllerTest {
 
     @Test
     fun `chaque evenement du plateau a son bruit et sa vibration`() {
-        feedback.exit()
-        feedback.hop(2)
-        feedback.hop(99)
-        feedback.depart()
-        feedback.blocked()
+        feedback.deal()
+        feedback.pick()
+        feedback.swap()
+        feedback.pinned()
+        feedback.tell(2)
+        feedback.tell(99)
+        feedback.told(true)
+        feedback.told(false)
         feedback.undo()
         feedback.hint()
         feedback.win()
@@ -68,11 +71,14 @@ class AppControllerTest {
         feedback.chest()
         assertEquals(
             listOf(
-                Sounds.EXIT,
-                Sounds.hop(2),
-                Sounds.hop(Sounds.HOP_STEPS - 1),
-                Sounds.DEPART,
-                Sounds.BLOCKED,
+                Sounds.DEAL,
+                Sounds.PICK,
+                Sounds.SWAP,
+                Sounds.PINNED,
+                Sounds.tell(2),
+                Sounds.tell(Sounds.TELL_STEPS - 1),
+                Sounds.CHUTE,
+                Sounds.STOP,
                 Sounds.UNDO,
                 Sounds.HINT,
                 Sounds.VICTORY,
@@ -82,13 +88,14 @@ class AppControllerTest {
             ),
             sounds.played,
         )
-        assertEquals(sounds.played.size, haptics.calls.size)
+        // La donne ne vibre pas : elle arrive sans geste du joueur.
+        assertEquals(sounds.played.size - 1, haptics.calls.size)
     }
 
     @Test
     fun `sans vibrations seuls les sons restent`() {
         repo.update { it.copy(settings = it.settings.copy(haptics = false)) }
-        feedback.exit()
+        feedback.swap()
         feedback.win()
         feedback.ui()
         assertEquals(3, sounds.played.size)

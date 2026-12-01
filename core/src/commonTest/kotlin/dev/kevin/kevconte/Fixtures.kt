@@ -1,14 +1,13 @@
 package dev.kevin.kevconte
 
-import dev.kevin.kevconte.domain.model.Bus
-import dev.kevin.kevconte.domain.model.Dest
-import dev.kevin.kevconte.domain.model.Dir
-import dev.kevin.kevconte.domain.model.GameState
+import dev.kevin.kevconte.domain.model.ActorKind
+import dev.kevin.kevconte.domain.model.Backdrop
 import dev.kevin.kevconte.domain.model.Level
-import dev.kevin.kevconte.domain.model.MoveResult
 import dev.kevin.kevconte.domain.model.Progress
+import dev.kevin.kevconte.domain.model.Story
+import dev.kevin.kevconte.domain.model.ThingKind
 import dev.kevin.kevconte.domain.repository.ProgressRepository
-import dev.kevin.kevconte.domain.rules.Rules
+import dev.kevin.kevconte.domain.story.conte
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -30,35 +29,28 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+/** Quatre images : le soleil avance, puis le canari se fêle et se casse. */
+val SUN_AND_POT: Story =
+    conte("Essai", Backdrop.COUR) {
+        actor(ActorKind.AWA, 0.2f)
+        thing(ThingKind.CANARI, 0.6f)
+        beat("Le matin.")
+        beat("Midi.") { sky(1) }
+        beat("Fêlé.") { set(ThingKind.CANARI, 1) }
+        beat("Cassé.") { set(ThingKind.CANARI, 2) }
+    }
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+/** Trois images dont deux identiques pour ce qui compte : l'ordre n'est pas unique. */
+val AMBIGUOUS: Story =
+    conte("Flou", Backdrop.CHAMP) {
+        thing(ThingKind.OEUF, 0.5f)
+        beat("Un œuf.")
+        beat("Toujours un œuf.") { actor(ActorKind.POULE, 0.3f) }
+        beat("Éclos.") { set(ThingKind.OEUF, 2) }
+    }
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
-
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
-
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+fun level(
+    story: Story = SUN_AND_POT,
+    start: List<Int>,
+    pinned: Set<Int> = emptySet(),
+) = Level(story, start, pinned)

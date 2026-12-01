@@ -20,16 +20,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevconte.domain.model.LossReason
+import dev.kevin.kevconte.domain.text.Explain
 import dev.kevin.kevconte.game.GameEvent
 import dev.kevin.kevconte.game.Overlay
 import dev.kevin.kevconte.resources.Res
-import dev.kevin.kevconte.resources.lost_quay_text
-import dev.kevin.kevconte.resources.lost_quay_title
+import dev.kevin.kevconte.resources.lost_fix
 import dev.kevin.kevconte.resources.lost_restart
-import dev.kevin.kevconte.resources.lost_stuck_text
-import dev.kevin.kevconte.resources.lost_stuck_title
-import dev.kevin.kevconte.resources.lost_undo
+import dev.kevin.kevconte.resources.lost_title
 import dev.kevin.kevconte.resources.pause_home
 import dev.kevin.kevconte.resources.pause_restart
 import dev.kevin.kevconte.resources.pause_resume
@@ -40,9 +37,9 @@ import dev.kevin.kevconte.ui.components.ButtonStyle
 import dev.kevin.kevconte.ui.components.Mascot
 import dev.kevin.kevconte.ui.components.Mood
 import dev.kevin.kevconte.ui.components.Panel
+import dev.kevin.kevconte.ui.theme.ConteColors
+import dev.kevin.kevconte.ui.theme.ConteTheme
 import dev.kevin.kevconte.ui.theme.Dimens
-import dev.kevin.kevconte.ui.theme.GareColors
-import dev.kevin.kevconte.ui.theme.GareTheme
 import dev.kevin.kevconte.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -56,7 +53,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(ConteColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -75,13 +72,13 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
         ) {
             Text(
                 stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
+                style = ConteTheme.type.title,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().semantics { heading() },
             )
             Text(
                 stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
+                style = ConteTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
             )
@@ -108,16 +105,15 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
 }
 
 /**
- * Échec : court, expliqué, sans punition. Un toucher annule le dernier coup et remet en jeu ;
- * rien n'est perdu, il n'y a ni vies ni attente.
+ * Échec : court, expliqué, sans punition. Le griot dit quelles images se contredisent et la règle de bon
+ * sens oubliée ; « Corriger » referme la fenêtre en laissant les deux images signalées. Ni vies ni attente.
  */
 @Composable
 fun LostOverlay(
     overlay: Overlay.Lost,
-    canUndo: Boolean,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val stuck = overlay.reason == LossReason.STUCK
+    val c = overlay.contradiction
     Scrim(Modifier.testTag("echec")) {
         Column(
             Modifier
@@ -130,31 +126,35 @@ fun LostOverlay(
             Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
             Panel(Modifier.fillMaxWidth()) {
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
+                    stringResource(Res.string.lost_title),
+                    style = ConteTheme.type.title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
+                    Explain.stop(c),
+                    style = ConteTheme.type.bodyStrong,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Text(
+                    Explain.rule(c),
+                    style = ConteTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
                 )
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    if (canUndo) {
-                        AppButton(
-                            stringResource(Res.string.lost_undo),
-                            { onEvent(GameEvent.UndoClicked) },
-                            Modifier.fillMaxWidth().testTag("annuler-dernier"),
-                            ButtonStyle.PRIMARY,
-                        )
-                    }
+                    AppButton(
+                        stringResource(Res.string.lost_fix),
+                        { onEvent(GameEvent.FixClicked) },
+                        Modifier.fillMaxWidth().testTag("corriger"),
+                        ButtonStyle.PRIMARY,
+                    )
                     AppButton(
                         stringResource(Res.string.lost_restart),
                         { onEvent(GameEvent.RestartClicked) },
                         Modifier.fillMaxWidth().testTag("rejouer"),
-                        if (canUndo) ButtonStyle.SECONDARY else ButtonStyle.PRIMARY,
+                        small = true,
                     )
                 }
             }

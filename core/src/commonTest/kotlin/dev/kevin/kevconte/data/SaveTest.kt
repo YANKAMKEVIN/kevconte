@@ -76,8 +76,10 @@ class SaveTest {
     @Test
     fun `une partie en cours vide ou trop longue est ignoree`() {
         assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[]}}""")).run)
-        assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[${List(80) { 1 }.joinToString(",")}]}}""")).run)
+        assertNull(ProgressFormat.sanitize(parse("""{"run":{"moves":[${List(401) { 1 }.joinToString(",")}]}}""")).run)
         assertNull(ProgressFormat.sanitize(parse("""{"run":[1,2]}""")).run)
+        // Sans échange mais avec un récit raté : la partie compte encore pour les étoiles.
+        assertEquals(SavedRun(emptyList(), fails = 1), ProgressFormat.sanitize(parse("""{"run":{"fails":1}}""")).run)
     }
 
     @Test

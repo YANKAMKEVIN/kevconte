@@ -1,81 +1,63 @@
 package dev.kevin.kevconte.domain
 
-import dev.kevin.kevconte.BLOCKED_PAIR
-import dev.kevin.kevconte.THREE_FREE
-import dev.kevin.kevconte.domain.generator.Difficulty
-import dev.kevin.kevconte.domain.generator.GenParams
-import dev.kevin.kevconte.domain.generator.LevelGenerator
-import dev.kevin.kevconte.domain.model.Dir
-import dev.kevin.kevconte.domain.model.Level
+import dev.kevin.kevconte.domain.generator.Shuffle
+import dev.kevin.kevconte.domain.generator.StoryGenerator
 import dev.kevin.kevconte.domain.rules.Rules
 import dev.kevin.kevconte.domain.solver.Solver
-import dev.kevin.kevconte.domain.solver.Verdict
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class GeneratorTest {
-    private val params = GenParams(6, 6, buses = 9, dests = 4, slots = 4, window = 3, longRatio = 0.3, stalls = 2, minLayers = 2)
-
     @Test
-    fun `meme graine meme niveau`() {
-        assertEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 42))
-        assertNotEquals(LevelGenerator.generate(params, 42), LevelGenerator.generate(params, 43))
-    }
-
-    @Test
-    fun `les niveaux generes sont coherents et gagnables`() {
-        for (seed in 1L..60L) {
-            val level = LevelGenerator.generate(params, seed)
-            assertNull(Rules.validate(level), "graine $seed")
-            assertEquals(params.buses, level.buses.size)
-            assertEquals(params.stalls, level.blocks.size)
-            assertEquals(params.dests, level.dests.size)
-            assertTrue(LevelGenerator.layers(level) >= 1)
-            assertEquals(Verdict.WINNABLE, Solver.solve(Rules.initial(level)).verdict, "graine $seed")
+    fun `un conte genere est valide et n'a qu'un ordre`() {
+        for (size in 3..7) {
+            for (seed in 1L..120L) {
+                val story = StoryGenerator.generate(size, seed * 31 + size)
+                assertEquals(size, story.size)
+                assertNull(Rules.validate(story), "taille $size graine $seed")
+                assertTrue(Solver.isUnique(story), "taille $size graine $seed")
+                for (i in 1 until size) assertTrue(Rules.after(story.panels[i], story.panels[i - 1]) != null, "taille $size graine $seed")
+                assertTrue(
+                    story.panels
+                        .first()
+                        .things.size in 1..3,
+                )
+                assertTrue(story.panels.all { p -> p.actors.size == 2 && p.caption.isNotBlank() })
+            }
         }
     }
 
     @Test
-    fun `le mystere et le nombre de places suivent les parametres`() {
-        val level = LevelGenerator.generate(params.copy(mystery = true, slots = 5, window = 5), 3)
-        assertTrue(level.mystery)
-        assertEquals(5, level.slots)
+    fun `meme graine meme conte`() {
+        assertEquals(StoryGenerator.generate(6, 42), StoryGenerator.generate(6, 42))
+        assertNotEquals(StoryGenerator.generate(6, 42), StoryGenerator.generate(6, 43))
+        assertFailsWith<IllegalArgumentException> { StoryGenerator.generate(2, 1) }
+        assertFailsWith<IllegalArgumentException> { StoryGenerator.generate(8, 1) }
     }
 
     @Test
-    fun `les parametres impossibles sont refuses`() {
-        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(params.copy(window = 9), 1) }
-        assertFailsWith<IllegalArgumentException> { LevelGenerator.generate(params.copy(dests = 0), 1) }
-        assertFailsWith<IllegalStateException> { LevelGenerator.generate(params.copy(width = 3, height = 3, buses = 12), 1) }
+    fun `le melange ne donne jamais l'ordre juste et garde les clous`() {
+        for (seed in 1L..200L) {
+            val order = Shuffle.deal(5, setOf(0), seed)
+            assertEquals((0 until 5).toList(), order.sorted())
+            assertEquals(0, order[0])
+            assertNotEquals((0 until 5).toList(), order)
+        }
     }
 
     @Test
-    fun `les couches comptent les vagues de sortie`() {
-        assertEquals(2, LevelGenerator.layers(BLOCKED_PAIR))
-        assertEquals(1, LevelGenerator.layers(THREE_FREE))
-        assertEquals(0, LevelGenerator.layers(Level(3, 3, emptyList(), emptyList(), 2)))
-        val faceToFace =
-            BLOCKED_PAIR.copy(buses = listOf(BLOCKED_PAIR.buses[0], BLOCKED_PAIR.buses[1].copy(x = 2, y = 2, dir = Dir.W)))
-        assertEquals(0, LevelGenerator.layers(faceToFace))
-    }
-
-    @Test
-    fun `rejouer une suite de coups dit si elle gagne`() {
-        assertTrue(LevelGenerator.replays(THREE_FREE, listOf(2, 1, 0)))
-        assertFalse(LevelGenerator.replays(THREE_FREE, listOf(0, 1, 2)))
-        assertFalse(LevelGenerator.replays(BLOCKED_PAIR, listOf(0)))
-    }
-
-    @Test
-    fun `le taux de reussite au hasard distingue facile et difficile`() {
-        assertEquals(1.0, Difficulty.randomWinRate(BLOCKED_PAIR, 50, 1))
-        val rate = Difficulty.randomWinRate(THREE_FREE, 600, 1)
-        // Quatre des six ordres gagnent ; les deux autres remplissent le quai avant le Marché.
-        assertTrue(rate in 0.58..0.75, "taux $rate")
+    fun `le melange corse deplace toutes les images libres`() {
+        for (seed in 1L..200L) {
+            val order = Shuffle.deal(6, setOf(2), seed, derange = true)
+            assertEquals(2, order[2])
+            assertTrue((0 until 6).filter { it != 2 }.all { order[it] != it }, "graine $seed $order")
+        }
+        assertEquals(listOf(1, 0), Shuffle.deal(2, emptySet(), 7, derange = true))
+        assertEquals(Shuffle.deal(7, emptySet(), 9), Shuffle.deal(7, emptySet(), 9))
+        assertFailsWith<IllegalArgumentException> { Shuffle.deal(3, setOf(0, 1), 1) }
     }
 }

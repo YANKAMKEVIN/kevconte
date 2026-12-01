@@ -1,100 +1,60 @@
 package dev.kevin.kevconte.domain.solver
 
-import dev.kevin.kevconte.domain.model.GameState
-import dev.kevin.kevconte.domain.model.MoveResult
-import dev.kevin.kevconte.domain.model.Status
+import dev.kevin.kevconte.domain.model.Story
 import dev.kevin.kevconte.domain.rules.Rules
 
-enum class Verdict { WINNABLE, DEAD, UNKNOWN }
-
-/** Résultat d'une recherche : verdict, et la suite de minibus à sortir si la partie est gagnable. */
-data class Solution(
-    val verdict: Verdict,
-    val moves: List<Int> = emptyList(),
-    val nodes: Int = 0,
-)
-
 /**
- * Solveur : recherche en profondeur avec mémoire des impasses. Sert à vérifier les niveaux,
- * à signaler une impasse au joueur dès qu'elle se crée et à donner un indice qui s'explique.
+ * Vérificateur : compte les ordres des vignettes que rien ne contredit. Un conte est bon quand il n'y en a
+ * qu'un, le sien : alors toute autre disposition contient une contradiction que l'indice peut expliquer.
  */
 object Solver {
-    const val DEFAULT_BUDGET = 60_000
-
-    fun solve(
-        state: GameState,
-        budget: Int = DEFAULT_BUDGET,
-    ): Solution {
-        if (state.status == Status.WON) return Solution(Verdict.WINNABLE)
-        if (state.status == Status.LOST) return Solution(Verdict.DEAD)
-        val search = Search(budget)
+    /** Ordres compatibles avec les faits montrés (on s'arrête après [limit]). */
+    fun consistentOrders(
+        story: Story,
+        limit: Int = Int.MAX_VALUE,
+    ): List<List<Int>> {
+        val n = story.size
+        // before[a][b] : la vignette a doit venir avant b.
+        val before = Array(n) { a -> BooleanArray(n) { b -> a != b && Rules.after(story.panels[b], story.panels[a]) != null } }
+        val found = ArrayList<List<Int>>()
         val path = ArrayList<Int>()
-        val verdict = search.run(state, path)
-        return Solution(verdict, if (verdict == Verdict.WINNABLE) path.reversed() else emptyList(), search.nodes)
-    }
+        val used = BooleanArray(n)
 
-    private class Search(
-        private val budget: Int,
-    ) {
-        private val dead = HashSet<Key>()
-        var nodes = 0
-
-        /** [path] reçoit les coups gagnants, du dernier au premier. */
-        fun run(
-            state: GameState,
-            path: MutableList<Int>,
-        ): Verdict {
-            val key = keyOf(state)
-            if (key in dead) return Verdict.DEAD
-            if (++nodes > budget) return Verdict.UNKNOWN
-            var unknown = false
-            for (busId in ordered(state)) {
-                val next = (Rules.tap(state, busId) as? MoveResult.Moved)?.state ?: continue
-                val verdict =
-                    when (next.status) {
-                        Status.WON -> Verdict.WINNABLE
-                        Status.LOST -> Verdict.DEAD
-                        Status.PLAYING -> run(next, path)
-                    }
-                if (verdict == Verdict.WINNABLE) {
-                    path += busId
-                    return verdict
-                }
-                if (verdict == Verdict.UNKNOWN) unknown = true
+        fun extend() {
+            if (found.size >= limit) return
+            if (path.size == n) {
+                found += path.toList()
+                return
             }
-            if (unknown) return Verdict.UNKNOWN
-            dead += key
-            return Verdict.DEAD
-        }
-
-        /** Les minibus attendus par les prochains voyageurs d'abord : la recherche trouve vite. */
-        private fun ordered(state: GameState): List<Int> {
-            val level = state.level
-            val soon = level.queue.subList(state.served, minOf(level.queue.size, state.served + LOOKAHEAD))
-            return Rules.exitable(state).sortedBy { id ->
-                val i = soon.indexOf(level.buses[id].dest)
-                if (i < 0) LOOKAHEAD else i
+            for (p in 0 until n) {
+                // p peut se placer si aucune vignette restante ne doit venir avant elle.
+                if (used[p] || (0 until n).any { q -> !used[q] && q != p && before[q][p] }) continue
+                used[p] = true
+                path += p
+                extend()
+                path.removeAt(path.lastIndex)
+                used[p] = false
             }
         }
+        extend()
+        return found
     }
 
-    private data class Key(
-        val yard: Long,
-        val quay: Long,
-    )
+    /** Vrai si le conte n'admet qu'un ordre, le sien. */
+    fun isUnique(story: Story): Boolean = consistentOrders(story, 2) == listOf(story.panels.indices.toList())
 
-    /** La position des minibus à quai ne change rien à l'issue : clé triée. */
-    private fun keyOf(state: GameState): Key {
-        var packed = 0L
-        state.quay
-            .filterNotNull()
-            .map { (it.busId shl BOARD_BITS) or it.boarded }
-            .sorted()
-            .forEach { packed = packed * PACK_BASE + it + 1 }
-        return Key(state.yard, packed)
+    /** Nombre de paires de vignettes que les faits ordonnent directement : moins il y en a, plus il faut raisonner. */
+    fun directPairs(story: Story): Int {
+        var count = 0
+        for (a in story.panels.indices) {
+            for (b in a + 1 until story.size) if (Rules.after(story.panels[b], story.panels[a]) != null) count++
+        }
+        return count
     }
 
-    private const val LOOKAHEAD = 8
-    private const val BOARD_BITS = 3
-    private const val PACK_BASE = 513L
+    /** Part des paires ordonnées directement (1 : tout se voit d'un coup d'œil). */
+    fun directness(story: Story): Double {
+        val pairs = story.size * (story.size - 1) / 2
+        return directPairs(story).toDouble() / pairs
+    }
 }

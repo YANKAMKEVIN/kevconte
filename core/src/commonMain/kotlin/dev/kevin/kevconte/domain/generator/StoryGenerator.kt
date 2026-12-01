@@ -67,7 +67,7 @@ object StoryGenerator {
             steps.forEachIndexed { i, kind ->
                 val last = i == steps.lastIndex
                 val actor = if (rng.next() < HALF) hero else friend
-                val state = if (kind == ThingKind.SOLEIL) ++sky else reached.merge(kind, 1, Int::plus) ?: 1
+                val state = if (kind == ThingKind.SOLEIL) ++sky else ((reached[kind] ?: 0) + 1).also { reached[kind] = it }
                 // Seul un humain coupe, coud ou allume : une bête qui agit laisse la phrase au héros.
                 beat(caption(kind, state, if (actor.person) actor else hero, backdrop, last, rng)) {
                     if (kind == ThingKind.SOLEIL) sky(sky) else set(kind, reached.getValue(kind))

@@ -75,44 +75,90 @@ def ecrire(name: str, samples: np.ndarray, peak: float = 0.85, rate: int = RATE)
         w.writeframes(data.tobytes())
 
 
-PENTA = [72, 74, 76, 79, 81, 84]  # do ré mi sol la do
+PENTA = [67, 69, 72, 74, 76, 79, 81, 84]  # sol la do ré mi sol la do
 
 
-def monte() -> None:
-    """Un voyageur s'assoit : six notes qui montent, une par voyageur du même minibus."""
+def kora(midi: float, seconds: float = 0.6, rate: int = RATE) -> np.ndarray:
+    """Corde de kora pincée (Karplus-Strong) : attaque claire, timbre qui s'arrondit en s'éteignant."""
+    n = int(seconds * rate)
+    period = max(2, int(rate / hz(midi)))
+    buf = RNG.uniform(-1, 1, period)
+    out = np.empty(n)
+    for i in range(n):
+        out[i] = buf[i % period]
+        buf[i % period] = 0.996 * 0.5 * (buf[i % period] + buf[(i + 1) % period])
+    x = t(seconds, rate)
+    return out * np.minimum(1, x * 600) + 0.25 * lamelle(midi + 12, seconds, rate)
+
+
+def notes() -> None:
+    """Le griot raconte : une note de kora par image, de plus en plus haute."""
     for i, midi in enumerate(PENTA):
-        ecrire(f"monte_{i}", lamelle(midi, 0.32), 0.7)
+        ecrire(f"note_{i}", kora(midi, 0.45), 0.7)
 
 
-def sortie() -> None:
-    """Un minibus démarre : petit ronflement de moteur qui monte, et un souffle."""
-    x = t(0.42)
-    f = 70 + 90 * (x / 0.42) ** 0.7
+def donne() -> None:
+    """Les images arrivent : un froissement de papier en cascade."""
+    mix = np.zeros(int(0.5 * RATE))
+    for i in range(5):
+        x = t(0.07)
+        pose(mix, passe_bas(bruit(0.07), 0.35) * np.exp(-x * 40), i * 0.06, 0.8 - i * 0.08)
+    ecrire("donne", mix, 0.45)
+
+
+def prendre() -> None:
+    """On prend une image : un petit « tic » de bois qui monte."""
+    x = t(0.09)
+    f = 700 + 500 * x / 0.09
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    moteur = (np.sign(np.sin(phase)) * 0.35 + np.sin(phase) * 0.65) * np.exp(-x * 3)
-    souffle = passe_bas(bruit(0.42), 0.12) * np.sin(np.pi * x / 0.42) ** 2
-    ecrire("sortie", passe_bas(moteur, 0.25) + 0.8 * souffle, 0.6)
+    ecrire("prendre", np.sin(phase) * np.exp(-x * 45), 0.45)
 
 
-def depart() -> None:
-    """Un minibus plein s'en va : deux coups de klaxon joyeux, puis le souffle du départ."""
-    mix = np.zeros(int(0.62 * RATE))
-    for at, midi in ((0.0, 76), (0.13, 79)):
-        x = t(0.11)
-        f = hz(midi)
-        ton = (np.sin(2 * np.pi * f * x) + 0.5 * np.sin(2 * np.pi * f * 2 * x) + 0.25 * np.sin(2 * np.pi * f * 3 * x))
-        pose(mix, ton * np.minimum(1, x * 300) * np.minimum(1, (0.11 - x) * 200), at, 0.6)
-    x = t(0.36)
-    pose(mix, passe_bas(bruit(0.36), 0.2) * np.sin(np.pi * x / 0.36) ** 2 * np.linspace(0.3, 1, len(x)), 0.26, 0.5)
-    ecrire("depart", mix, 0.7)
+def echange() -> None:
+    """Deux images changent de place : un glissement de papier et une note douce."""
+    x = t(0.24)
+    souffle = passe_bas(bruit(0.24), 0.18) * np.sin(np.pi * x / 0.24) ** 2
+    mix = 0.8 * souffle
+    pose(mix, lamelle(79, 0.2), 0.1, 0.35)
+    ecrire("echange", mix, 0.5)
 
 
-def bloque() -> None:
-    """Minibus bloqué : un « bong » sourd et court, sans agressivité."""
-    x = t(0.22)
-    f = 150 * np.exp(-x * 9) + 70
+def cloue() -> None:
+    """Image clouée : deux « toc » sourds, sans agressivité."""
+    mix = np.zeros(int(0.26 * RATE))
+    for at in (0.0, 0.11):
+        x = t(0.12)
+        f = 180 * np.exp(-x * 12) + 90
+        phase = 2 * np.pi * np.cumsum(f) / RATE
+        pose(mix, np.sin(phase) * np.exp(-x * 25), at, 0.8)
+    ecrire("cloue", mix, 0.6)
+
+
+def tambour(seconds: float = 0.25, grave: float = 90) -> np.ndarray:
+    """Coup de djembé : une basse qui tombe et une peau qui claque."""
+    x = t(seconds)
+    f = grave * 1.8 * np.exp(-x * 30) + grave
     phase = 2 * np.pi * np.cumsum(f) / RATE
-    ecrire("bloque", np.sin(phase) * np.exp(-x * 16) + 0.2 * passe_bas(bruit(0.22), 0.3) * np.exp(-x * 60), 0.7)
+    return np.sin(phase) * np.exp(-x * 14) + 0.25 * passe_bas(bruit(seconds), 0.5) * np.exp(-x * 50)
+
+
+def chute() -> None:
+    """La chute tombe : un coup de djembé et un accord de kora qui s'ouvre."""
+    mix = np.zeros(int(1.2 * RATE))
+    pose(mix, tambour(0.3), 0.0, 0.8)
+    for i, midi in enumerate((72, 76, 79, 84)):
+        pose(mix, kora(midi, 0.9), 0.04 + i * 0.03, 0.5)
+    ecrire("chute", mix, 0.75)
+
+
+def arret() -> None:
+    """Le griot s'arrête net : la corde est étouffée, un petit coup sourd."""
+    mix = np.zeros(int(0.45 * RATE))
+    note = kora(69, 0.3)
+    note *= np.exp(-t(0.3) * 18)
+    pose(mix, note, 0.0, 0.6)
+    pose(mix, tambour(0.25, 70), 0.05, 0.6)
+    ecrire("arret", mix, 0.6)
 
 
 def annuler() -> None:
@@ -212,6 +258,6 @@ def musique() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for build in (monte, sortie, depart, bloque, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
+    for build in (notes, donne, prendre, echange, cloue, chute, arret, annuler, indice, interface, victoire, echec, coffre, etoiles, musique):
         build()
     print(f"{len(list(OUT.glob('*.wav')))} sons écrits dans {OUT}")

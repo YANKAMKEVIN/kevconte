@@ -3,7 +3,6 @@ package dev.kevin.kevconte.ui.components
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -11,15 +10,17 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import dev.kevin.kevconte.ui.theme.GareColors
+import dev.kevin.kevconte.ui.theme.ConteColors
+import dev.kevin.kevconte.ui.theme.SceneColors
 
-/** Humeurs de Zémi, le minibus mascotte. */
+/** Humeurs de Djéli, le lièvre griot. */
 enum class Mood { HAPPY, CHEER, SAD }
 
 /**
- * Zémi, le minibus jaune vu de face : ses phares sont ses yeux, sa calandre sa bouche, et sa galerie
- * déborde de bagages. Dessiné en code, il reste net à toutes les tailles et suit l'humeur du moment.
+ * Djéli, le lièvre griot : grandes oreilles qui disent son humeur (dressées de joie, tombantes de
+ * tristesse), calotte brodée et boubou de conteur. Dessiné en code, net à toutes les tailles.
  */
 @Composable
 fun Mascot(
@@ -29,8 +30,8 @@ fun Mascot(
     Canvas(modifier.clearAndSetSemantics {}) { drawMascot(mood) }
 }
 
-@Suppress("LongMethod")
-private fun DrawScope.drawMascot(mood: Mood) {
+@Suppress("LongMethod", "CyclomaticComplexMethod")
+fun DrawScope.drawMascot(mood: Mood) {
     val u = size.minDimension / UNITS
     val left = (size.width - UNITS * u) / 2
     val top = (size.height - UNITS * u) / 2
@@ -40,83 +41,114 @@ private fun DrawScope.drawMascot(mood: Mood) {
         y: Float,
     ) = Offset(left + x * u, top + y * u)
 
-    fun box(
+    fun oval(
         color: Color,
         x: Float,
         y: Float,
-        w: Float,
-        h: Float,
-        r: Float,
-    ) = drawRoundRect(color, at(x, y), Size(w * u, h * u), CornerRadius(r * u))
+        rx: Float,
+        ry: Float,
+    ) = drawOval(color, at(x - rx, y - ry), Size(rx * 2 * u, ry * 2 * u))
 
-    // Ombre au sol et roues.
-    drawOval(GareColors.Shadow, at(14f, 88f), Size(72 * u, 9 * u))
-    box(GareColors.Glass, 20f, 78f, 14f, 13f, 4f)
-    box(GareColors.Glass, 66f, 78f, 14f, 13f, 4f)
-    // Bagages sur la galerie.
-    box(MascotColors.Bundle1, 24f, 9f, 20f, 15f, 5f)
-    box(MascotColors.Bundle2, 42f, 4f, 22f, 20f, 6f)
-    box(MascotColors.Bundle3, 62f, 11f, 15f, 13f, 5f)
-    drawLine(GareColors.Ink, at(26f, 16f), at(42f, 16f), 1.6f * u, StrokeCap.Round)
-    drawLine(GareColors.Ink, at(53f, 5f), at(53f, 23f), 1.6f * u, StrokeCap.Round)
-    box(GareColors.Ink, 18f, 22f, 64f, 5f, 2.5f)
-    // Carrosserie.
-    box(MascotColors.BodyDark, 12f, 25f, 76f, 62f, 16f)
-    box(MascotColors.Body, 14.5f, 27.5f, 71f, 55f, 14f)
-    box(GareColors.White.copy(alpha = 0.35f), 19f, 30.5f, 30f, 3f, 1.5f)
-    // Pare-brise.
-    box(GareColors.Glass, 20f, 34f, 60f, 21f, 8f)
-    drawLine(GareColors.White.copy(alpha = 0.3f), at(29f, 51f), at(40f, 38f), 3.5f * u, StrokeCap.Round)
-    drawLine(GareColors.White.copy(alpha = 0.2f), at(37f, 51f), at(46f, 40f), 2f * u, StrokeCap.Round)
-    // Phares : les yeux.
+    // Ombre et boubou.
+    oval(ConteColors.Shadow, 50f, 95f, 34f, 4f)
+    val robe = Path()
+    robe.moveTo(left + 22 * u, top + 96 * u)
+    robe.quadraticTo(left + 24 * u, top + 70 * u, left + 50 * u, top + 66 * u)
+    robe.quadraticTo(left + 76 * u, top + 70 * u, left + 78 * u, top + 96 * u)
+    robe.close()
+    drawPath(robe, SceneColors.Wax2)
+    drawPath(robe, ConteColors.Ink, style = Stroke(2f * u))
+    // Col brodé d'or.
+    for (i in 0..4) oval(ConteColors.Gold, 38f + i * 6f, 72f + if (i % 2 == 0) 0f else 1.5f, 2.2f, 2.2f)
+    // Oreilles : dressées, levées de joie ou tombantes.
+    val tilt =
+        when (mood) {
+            Mood.HAPPY -> 12f
+            Mood.CHEER -> 4f
+            Mood.SAD -> 58f
+        }
+    for (side in listOf(-1f, 1f)) {
+        val pivot = at(50f + side * 9f, 30f)
+        rotate(side * tilt, pivot) {
+            oval(MascotColors.Fur, 50f + side * 9f, 12f, 7.5f, 20f)
+            oval(MascotColors.Inner, 50f + side * 9f, 13f, 3.8f, 15f)
+            drawOval(ConteColors.Ink, at(50f + side * 9f - 7.5f, -8f), Size(15f * u, 40f * u), style = Stroke(1.8f * u))
+        }
+    }
+    // Tête.
+    oval(MascotColors.Fur, 50f, 46f, 22f, 20f)
+    drawOval(ConteColors.Ink, at(28f, 26f), Size(44f * u, 40f * u), style = Stroke(2f * u))
+    // Calotte de griot.
+    val cap = Path()
+    cap.moveTo(left + 36 * u, top + 31 * u)
+    cap.quadraticTo(left + 50 * u, top + 18 * u, left + 64 * u, top + 31 * u)
+    cap.close()
+    drawPath(cap, SceneColors.Wax1)
+    drawLine(ConteColors.Gold, at(38f, 29f), at(62f, 29f), 1.6f * u, StrokeCap.Round)
+    // Museau clair et joues.
+    oval(MascotColors.Muzzle, 50f, 55f, 11f, 8f)
+    oval(MascotColors.Cheek, 33f, 52f, 4f, 2.6f)
+    oval(MascotColors.Cheek, 67f, 52f, 4f, 2.6f)
+    // Yeux.
     val gaze =
         when (mood) {
             Mood.HAPPY -> Offset.Zero
-            Mood.CHEER -> Offset(0f, -1.6f * u)
-            Mood.SAD -> Offset(0f, 1.8f * u)
+            Mood.CHEER -> Offset(0f, -0.8f * u)
+            Mood.SAD -> Offset(0f, 1.4f * u)
         }
-    for (x in listOf(30f, 70f)) {
-        drawCircle(MascotColors.BodyDark, 9.5f * u, at(x, 67f))
-        drawCircle(GareColors.White, 8f * u, at(x, 67f))
-        drawCircle(GareColors.Ink, 4.2f * u, at(x, 67f) + gaze)
-        drawCircle(GareColors.White, 1.5f * u, at(x - 1.6f, 65.2f) + gaze)
+    for (x in listOf(41f, 59f)) {
+        if (mood == Mood.CHEER) {
+            val arc = Path()
+            arc.moveTo(left + (x - 4) * u, top + 45 * u)
+            arc.quadraticTo(left + x * u, top + 39 * u, left + (x + 4) * u, top + 45 * u)
+            drawPath(arc, ConteColors.Ink, style = Stroke(2.4f * u, cap = StrokeCap.Round))
+        } else {
+            oval(ConteColors.White, x, 44f, 4.6f, 5.2f)
+            drawCircle(ConteColors.Ink, 2.8f * u, at(x, 44.5f) + gaze)
+            drawCircle(ConteColors.White, 1f * u, at(x - 1f, 43.2f) + gaze)
+        }
     }
     if (mood == Mood.SAD) {
-        drawLine(GareColors.Ink, at(21f, 56.5f), at(36f, 59.5f), 2.4f * u, StrokeCap.Round)
-        drawLine(GareColors.Ink, at(79f, 56.5f), at(64f, 59.5f), 2.4f * u, StrokeCap.Round)
+        drawLine(ConteColors.Ink, at(36f, 37.5f), at(44f, 39.5f), 1.8f * u, StrokeCap.Round)
+        drawLine(ConteColors.Ink, at(64f, 37.5f), at(56f, 39.5f), 1.8f * u, StrokeCap.Round)
     }
-    // Calandre : la bouche.
+    // Nez, moustaches et bouche.
+    oval(MascotColors.Nose, 50f, 51.5f, 2.6f, 1.9f)
+    for (side in listOf(-1f, 1f)) {
+        drawLine(ConteColors.Ink, at(50f + side * 6f, 54f), at(50f + side * 18f, 52f), 0.9f * u, StrokeCap.Round)
+        drawLine(ConteColors.Ink, at(50f + side * 6f, 56f), at(50f + side * 17f, 58f), 0.9f * u, StrokeCap.Round)
+    }
     val mouth = Path()
     when (mood) {
         Mood.HAPPY -> {
-            mouth.moveTo(left + 43 * u, top + 68 * u)
-            mouth.quadraticTo(left + 50 * u, top + 76 * u, left + 57 * u, top + 68 * u)
-            drawPath(mouth, GareColors.Ink, style = Stroke(2.8f * u, cap = StrokeCap.Round))
+            mouth.moveTo(left + 45 * u, top + 56 * u)
+            mouth.quadraticTo(left + 50 * u, top + 61 * u, left + 55 * u, top + 56 * u)
+            drawPath(mouth, ConteColors.Ink, style = Stroke(1.8f * u, cap = StrokeCap.Round))
         }
         Mood.CHEER -> {
-            mouth.moveTo(left + 42 * u, top + 66 * u)
-            mouth.quadraticTo(left + 50 * u, top + 82 * u, left + 58 * u, top + 66 * u)
+            mouth.moveTo(left + 44 * u, top + 55.5f * u)
+            mouth.quadraticTo(left + 50 * u, top + 66 * u, left + 56 * u, top + 55.5f * u)
             mouth.close()
-            drawPath(mouth, GareColors.Ink)
-            drawOval(MascotColors.Tongue, at(46.5f, 71f), Size(7 * u, 4.5f * u))
+            drawPath(mouth, ConteColors.Ink)
+            oval(MascotColors.Inner, 50f, 59.5f, 3f, 1.8f)
+            // Deux incisives de lièvre.
+            drawRect(ConteColors.White, at(48.2f, 55.6f), Size(1.7f * u, 2.4f * u))
+            drawRect(ConteColors.White, at(50.1f, 55.6f), Size(1.7f * u, 2.4f * u))
         }
         Mood.SAD -> {
-            mouth.moveTo(left + 44 * u, top + 74 * u)
-            mouth.quadraticTo(left + 50 * u, top + 68 * u, left + 56 * u, top + 74 * u)
-            drawPath(mouth, GareColors.Ink, style = Stroke(2.8f * u, cap = StrokeCap.Round))
+            mouth.moveTo(left + 45.5f * u, top + 60 * u)
+            mouth.quadraticTo(left + 50 * u, top + 56 * u, left + 54.5f * u, top + 60 * u)
+            drawPath(mouth, ConteColors.Ink, style = Stroke(1.8f * u, cap = StrokeCap.Round))
         }
     }
-    // Pare-chocs.
-    box(GareColors.Ink, 15f, 80f, 70f, 6.5f, 3.2f)
 }
 
 private object MascotColors {
-    val Body = Color(0xFFFFC62E)
-    val BodyDark = Color(0xFFC98A06)
-    val Bundle1 = Color(0xFF45ADF7)
-    val Bundle2 = Color(0xFFF06BB0)
-    val Bundle3 = Color(0xFF1E9450)
-    val Tongue = Color(0xFFFF7A6B)
+    val Fur = Color(0xFFC9925C)
+    val Inner = Color(0xFFF2A9A0)
+    val Muzzle = Color(0xFFF6E3C8)
+    val Cheek = Color(0x55E2563A)
+    val Nose = Color(0xFF5A2E1E)
 }
 
 private const val UNITS = 100f

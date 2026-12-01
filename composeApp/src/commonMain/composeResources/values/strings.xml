@@ -1,112 +1,91 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Gare\nPagaille</string>
+    <string name="app_title">Conte en\ndésordre</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
-    <string name="home_resume">Reprendre le niveau %1$d</string>
-    <string name="home_daily_locked">Départ du jour dès le niveau %1$d</string>
-    <string name="home_daily_done">Départ du jour réussi</string>
-    <string name="home_daily_pitch">Un casse-tête par jour, le même pour tous</string>
+    <string name="home_resume">Reprendre le conte %1$d</string>
+    <string name="home_daily_locked">Conte du jour dès le conte %1$d</string>
+    <string name="home_daily_done">Conte du jour réussi</string>
+    <string name="home_daily_pitch">Un conte par jour, le même pour tous</string>
     <plurals name="stars">
         <item quantity="one">%1$d étoile</item>
         <item quantity="other">%1$d étoiles</item>
     </plurals>
     <plurals name="chest_in">
-        <item quantity="one">Coffre dans %1$d niveau</item>
-        <item quantity="other">Coffre dans %1$d niveaux</item>
+        <item quantity="one">Coffre dans %1$d conte</item>
+        <item quantity="other">Coffre dans %1$d contes</item>
     </plurals>
     <plurals name="streak">
         <item quantity="one">%1$d jour de suite</item>
         <item quantity="other">%1$d jours de suite</item>
     </plurals>
 
-    <!-- Gares de la route -->
-    <string name="stage_0">Gare du Marché</string>
-    <string name="stage_1">Gare du Fleuve</string>
-    <string name="stage_2">Gare des Collines</string>
-    <string name="stage_3">Gare du Port</string>
-    <string name="stage_4">Gare du Stade</string>
-    <string name="stage_5">Grande Gare</string>
-
-    <!-- Destinations -->
-    <string name="dest_plage">Plage</string>
-    <string name="dest_marche">Marché</string>
-    <string name="dest_montagne">Montagne</string>
-    <string name="dest_village">Village</string>
-    <string name="dest_port">Port</string>
-    <string name="dest_ville">Ville</string>
-    <string name="dest_stade">Stade</string>
+    <!-- Veillées de la route -->
+    <string name="stage_0">Veillée de la cour</string>
+    <string name="stage_1">Veillée du marché</string>
+    <string name="stage_2">Veillée du fleuve</string>
+    <string name="stage_3">Veillée des champs</string>
+    <string name="stage_4">Veillée de la brousse</string>
+    <string name="stage_5">Grande veillée</string>
 
     <!-- Partie -->
-    <string name="game_level">Niveau %1$d</string>
-    <string name="game_daily">Départ du jour</string>
-    <string name="game_hard">Niveau corsé</string>
-    <string name="game_beyond">Au-delà de la route</string>
+    <string name="game_level">Conte %1$d</string>
+    <string name="game_daily">Conte du jour</string>
+    <string name="game_hard">Corsé</string>
+    <string name="game_beyond">Au-delà des veillées</string>
     <string name="game_pause">Pause</string>
-    <string name="game_remaining_short">en file</string>
-    <plurals name="game_remaining">
-        <item quantity="one">%1$d voyageur dans la file</item>
-        <item quantity="other">%1$d voyageurs dans la file</item>
-    </plurals>
-    <plurals name="bus_label">
-        <item quantity="one">Minibus %1$s, %2$d place</item>
-        <item quantity="other">Minibus %1$s, %2$d places</item>
-    </plurals>
-    <string name="bus_free">la voie est libre</string>
-    <string name="bus_blocked">bloqué</string>
-    <string name="bus_advised">conseillé</string>
+    <string name="panel_label">Image %1$d. %2$s</string>
+    <string name="panel_selected">choisie</string>
+    <string name="panel_pinned">clouée à sa place</string>
+    <string name="panel_hinted">montrée par l’indice</string>
+    <string name="panel_clash">elle cloche</string>
     <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
-    <string name="tool_restart">Rejouer</string>
+    <string name="tool_tell">Raconter</string>
 
     <!-- Bandeau de conseil -->
-    <string name="lesson_tap">Touche le minibus : il file au quai.</string>
-    <string name="lesson_blocked">Un minibus sort droit devant lui. Dégage d’abord sa voie.</string>
-    <string name="lesson_queue">Les voyageurs montent dans l’ordre de la file. Sors le bon minibus.</string>
-    <string name="lesson_undo">Un doute ? Annuler est gratuit et sans limite.</string>
-    <string name="hint_board">La tête de file l’attend : destination %1$s.</string>
-    <string name="hint_frees">Il barre la voie du minibus %1$s.</string>
-    <string name="hint_prepare">Sors-le d’avance : le quai a de la place.</string>
-    <string name="hint_none">Rien à conseiller ici : à toi de choisir.</string>
-    <string name="dead_end">Plus moyen de gagner d’ici. Annule un coup !</string>
-    <string name="blocked_bus">Bloqué : le minibus qui clignote barre sa voie.</string>
-    <string name="blocked_stall">Bloqué : un étal barre sa voie.</string>
-    <string name="quay_last">Plus qu’une place au quai !</string>
-    <string name="upcoming">Niveau %1$d : %2$s</string>
-    <string name="feature_long_bus">les minibus longs, à six places</string>
-    <string name="feature_stalls">les étals qui barrent la cour</string>
-    <string name="feature_mystery">les voyageurs mystère</string>
+    <string name="lesson_tell">Le conte est déjà dans l’ordre. Touche « Raconter » !</string>
+    <string name="lesson_swap">Deux images sont inversées : fais glisser l’une sur l’autre.</string>
+    <string name="lesson_clues">Regarde le soleil : il se lève, monte, puis se couche.</string>
+    <string name="lesson_stop">Si l’ordre cloche, le griot s’arrête et te dit pourquoi.</string>
+    <string name="hint_ready">Tout se tient : fais raconter le griot !</string>
+    <string name="pinned_tap">Image clouée : elle est déjà à sa place.</string>
+    <string name="selected_tap">Touche une autre image pour les échanger.</string>
+    <string name="told_caption">« %1$s »</string>
+    <string name="upcoming">Conte %1$d : %2$s</string>
+    <string name="feature_five">des contes à cinq images</string>
+    <string name="feature_no_pin">plus aucune image clouée</string>
+    <string name="feature_six">des contes à six images</string>
+    <string name="feature_seven">des contes à sept images</string>
 
     <!-- Pause -->
     <string name="pause_title">Pause</string>
-    <string name="pause_saved">Ta partie est gardée, coup par coup.</string>
+    <string name="pause_saved">Ta partie est gardée, échange par échange.</string>
     <string name="pause_resume">Reprendre</string>
     <string name="pause_restart">Recommencer</string>
     <string name="pause_home">Accueil</string>
 
     <!-- Victoire -->
-    <string name="win_title_0">Bon voyage !</string>
-    <string name="win_title_1">Gare dégagée !</string>
-    <string name="win_title_2">En route !</string>
-    <string name="win_title_3">Chef de gare !</string>
-    <string name="win_title_4">Complet !</string>
-    <string name="win_title_5">Ça roule !</string>
-    <string name="win_title_6">Tous à bord !</string>
-    <string name="win_title_7">Départ parfait !</string>
-    <string name="win_praise_3">Sans aide ni retour en arrière : parfait.</string>
-    <string name="win_praise_2">Sans un seul indice : bien joué.</string>
-    <string name="win_praise_1">Tout le monde est parti, avec un coup de pouce.</string>
-    <string name="win_chest_open">Coffre ouvert ! Le tampon « %1$s » rejoint ton carnet.</string>
-    <string name="win_unlock">Au prochain niveau : %1$s.</string>
+    <string name="win_title_0">Bien raconté !</string>
+    <string name="win_title_1">Quelle histoire !</string>
+    <string name="win_title_2">Le conte est juste !</string>
+    <string name="win_title_3">Bravo, conteur !</string>
+    <string name="win_title_4">La chute tombe !</string>
+    <string name="win_title_5">Tout s’enchaîne !</string>
+    <string name="win_title_6">Belle veillée !</string>
+    <string name="win_title_7">Le griot applaudit !</string>
+    <string name="win_praise_3">Sans indice ni récit raté : parfait.</string>
+    <string name="win_praise_2">Sans un seul indice : bien vu.</string>
+    <string name="win_praise_1">Le conte est juste, avec un coup de pouce.</string>
+    <string name="win_chute">Et la chute : « %1$s »</string>
+    <string name="win_chest_open">Coffre ouvert ! « %1$s » rejoint ton recueil.</string>
+    <string name="win_unlock">Au prochain conte : %1$s.</string>
     <string name="win_continue">Continuer</string>
 
     <!-- Échec -->
-    <string name="lost_quay_title">Quai plein !</string>
-    <string name="lost_quay_text">Aucun minibus à quai ne va où veut aller la tête de file.</string>
-    <string name="lost_stuck_title">Tout est coincé !</string>
-    <string name="lost_stuck_text">Plus aucun minibus ne peut sortir de la cour.</string>
-    <string name="lost_undo">Annuler le dernier coup</string>
+    <string name="lost_title">Le griot s’arrête !</string>
+    <string name="lost_fix">Corriger</string>
     <string name="lost_restart">Recommencer</string>
 
     <!-- Réglages -->
@@ -115,27 +94,27 @@
     <string name="settings_sfx">Bruitages</string>
     <string name="settings_haptics">Vibrations</string>
     <string name="how_title">Comment jouer</string>
-    <string name="how_1">Touche un minibus : s’il a la voie libre devant lui, il va se garer au quai.</string>
-    <string name="how_2">Le voyageur en tête de file monte dans le minibus de sa destination. Un minibus plein s’en va.</string>
-    <string name="how_3">Si le quai est plein et que personne ne peut monter, c’est perdu : garde toujours une place.</string>
-    <string name="how_4">Annuler, l’indice et recommencer sont gratuits et sans limite.</string>
+    <string name="how_1">Les images d’un petit conte sont mélangées. Fais-en glisser une sur une autre pour les échanger.</string>
+    <string name="how_2">Le temps ne recule pas : un canari cassé ne se recolle pas, le soleil se lève avant de se coucher.</string>
+    <string name="how_3">Touche « Raconter » : si l’ordre est juste, le griot dit le conte jusqu’à la chute. Sinon, il s’arrête et dit ce qui cloche.</string>
+    <string name="how_4">Annuler est gratuit et sans limite. L’indice montre deux images dans le mauvais ordre.</string>
     <string name="settings_fair">Ici, pas de pub imposée, pas de vies, pas d’attente, pas de compte. Tout se joue hors connexion.</string>
     <string name="settings_reset">Effacer ma progression</string>
     <string name="settings_reset_confirm">Touche encore pour tout effacer</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Carnet de route -->
-    <string name="album_title">Carnet de route</string>
-    <string name="album_progress">%1$d / %2$d niveaux</string>
-    <string name="album_locked">S’ouvre au niveau %1$d</string>
-    <string name="album_stamp_done">Tampon obtenu</string>
-    <string name="album_stamp_todo">Tampon à gagner</string>
+    <!-- Recueil -->
+    <string name="album_title">Recueil de contes</string>
+    <string name="album_progress">%1$d / %2$d contes</string>
+    <string name="album_locked">S’ouvre au conte %1$d</string>
+    <string name="album_stamp_done">Coffre ouvert</string>
+    <string name="album_stamp_todo">Coffre à gagner</string>
     <plurals name="album_best_streak">
         <item quantity="one">meilleure série : %1$d jour</item>
         <item quantity="other">meilleure série : %1$d jours</item>
     </plurals>
     <plurals name="album_beyond">
-        <item quantity="one">Et %1$d niveau gagné au-delà de la route.</item>
-        <item quantity="other">Et %1$d niveaux gagnés au-delà de la route.</item>
+        <item quantity="one">Et %1$d conte gagné au-delà des veillées.</item>
+        <item quantity="other">Et %1$d contes gagnés au-delà des veillées.</item>
     </plurals>
 </resources>

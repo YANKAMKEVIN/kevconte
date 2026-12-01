@@ -12,11 +12,6 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import dev.kevin.kevconte.domain.campaign.Campaign
-import dev.kevin.kevconte.domain.model.GameState
-import dev.kevin.kevconte.domain.model.MoveResult
-import dev.kevin.kevconte.domain.model.Status
-import dev.kevin.kevconte.domain.rules.Rules
-import dev.kevin.kevconte.domain.solver.Solver
 import org.junit.After
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -26,8 +21,8 @@ import org.junit.runner.RunWith
 import java.io.File
 
 /**
- * Parcours complet sur un vrai Android : accueil, premier niveau gagné en un geste, niveaux suivants,
- * minibus bloqué, échec annulé, retour système (pause), reprise après fermeture, carnet et réglages.
+ * Parcours complet sur un vrai Android : accueil, premier conte gagné d'un toucher, contes suivants,
+ * image clouée, récit raté puis corrigé, retour système (pause), reprise après fermeture, recueil et réglages.
  * Mesure le temps jusqu'au premier geste et prend une capture à chaque étape (récupérées par la CI).
  */
 @RunWith(AndroidJUnit4::class)
@@ -73,69 +68,74 @@ class GameJourneyTest {
         File(dir, "$name.png").outputStream().use { shot.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, it) }
     }
 
+    /** Les échanges (case de départ, case d'arrivée) qui remettent [order] dans l'ordre. */
+    private fun swaps(order: List<Int>): List<Pair<Int, Int>> {
+        val o = order.toMutableList()
+        val out = ArrayList<Pair<Int, Int>>()
+        for (slot in o.indices) {
+            if (o[slot] == slot) continue
+            val from = o.indexOf(slot)
+            out += from to slot
+            o[from] = o[slot]
+            o[slot] = slot
+        }
+        return out
+    }
+
+    private fun swap(move: Pair<Int, Int>) {
+        rule.tap("case-${move.first}")
+        rule.tap("case-${move.second}")
+    }
+
     private fun win(number: Int) {
-        Solver.solve(Rules.initial(Campaign.level(number))).moves.forEach { rule.tap("bus-$it") }
+        swaps(Campaign.level(number).start).forEach(::swap)
+        rule.tap("raconter")
         rule.waitTag("victoire")
     }
 
-    private fun losingLine(
-        state: GameState,
-        depth: Int,
-    ): List<Int>? {
-        if (state.status == Status.LOST) return emptyList()
-        if (depth == 0 || state.status != Status.PLAYING) return null
-        for (id in Rules.exitable(state)) {
-            val next = (Rules.tap(state, id) as MoveResult.Moved).state
-            losingLine(next, depth - 1)?.let { return listOf(id) + it }
-        }
-        return null
-    }
-
     @Test
-    fun deLAccueilAuSixiemeNiveau() {
+    fun deLAccueilAuSixiemeConte() {
         // Premier geste : accueil, un bouton, le plateau. Moins de dix secondes, deux écrans.
         rule.waitTag("ecran-accueil")
         capture("01-accueil")
         rule.tap("jouer")
-        rule.waitTag("bus-0")
+        rule.waitTag("case-0")
         val firstGesture = SystemClock.elapsedRealtime() - launchedAt
         assertTrue("Premier geste possible après $firstGesture ms", firstGesture < FIRST_GESTURE_MS)
-        capture("02-niveau-1")
-        rule.tap("bus-0")
+        capture("02-conte-1")
+        rule.tap("raconter")
         rule.waitTag("victoire")
         capture("03-victoire")
         rule.tap("suivant")
         rule.waitGone("victoire")
 
-        // Niveau 2 : toucher un minibus bloqué l'explique.
-        val two = Rules.initial(Campaign.level(2))
-        rule.tap("bus-${two.level.buses.first { !Rules.canExit(two, it.id) }.id}")
-        capture("04-bloque")
+        // Conte 2 : toucher l'image clouée l'explique.
+        rule.tap("case-0")
+        capture("04-cloue")
         win(2)
         rule.tap("suivant")
         rule.waitGone("victoire")
         win(LAST_LESSON - 1)
         rule.tap("suivant")
         rule.waitGone("victoire")
-        capture("05-niveau-4")
+        capture("05-conte-4")
         win(LAST_LESSON)
         rule.tap("suivant")
         rule.waitGone("victoire")
 
-        // Niveau 5 : échec, expliqué, annulé d'un toucher.
-        checkNotNull(losingLine(Rules.initial(Campaign.level(LOSS_LEVEL)), LOSS_DEPTH)).forEach { rule.tap("bus-$it") }
+        // Conte 5 : récit raté, expliqué, corrigé.
+        rule.tap("raconter")
         rule.waitTag("echec")
         capture("06-echec")
-        rule.tap("annuler-dernier")
+        rule.tap("corriger")
         rule.waitGone("echec")
-        rule.tap("recommencer")
-        win(LOSS_LEVEL)
+        win(FAIL_LEVEL)
         rule.tap("suivant")
         rule.waitGone("victoire")
 
-        // Niveau 6 : un coup, retour système (pause), puis l'appli se ferme et reprend la partie.
-        val six = Solver.solve(Rules.initial(Campaign.level(LOSS_LEVEL + 1))).moves
-        rule.tap("bus-${six.first()}")
+        // Conte 6 : un échange, retour système (pause), puis l'appli se ferme et reprend la partie.
+        val six = swaps(Campaign.level(FAIL_LEVEL + 1).start)
+        swap(six.first())
         scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         rule.waitTag("pause-fenetre")
         capture("07-pause")
@@ -146,17 +146,18 @@ class GameJourneyTest {
         rule.waitTag("ecran-accueil")
         rule.tap("jouer")
         rule.waitTag("ecran-partie")
-        assertTrue("La partie en cours a repris", !rule.exists("bus-${six.first()}"))
         capture("09-reprise")
-        six.drop(1).forEach { rule.tap("bus-$it") }
+        // Les échanges qui restent suffisent : la partie a bien repris là où elle en était.
+        six.drop(1).forEach(::swap)
+        rule.tap("raconter")
         rule.waitTag("victoire")
         rule.tap("victoire-accueil")
         rule.waitTag("ecran-accueil")
 
-        // Carnet de route et réglages.
+        // Recueil et réglages.
         rule.tap("carnet")
         rule.waitTag("ecran-carnet")
-        capture("10-carnet")
+        capture("10-recueil")
         rule.tap("retour")
         rule.waitTag("ecran-accueil")
         rule.tap("reglages")
@@ -171,7 +172,6 @@ class GameJourneyTest {
         const val PNG_QUALITY = 100
         const val FIRST_GESTURE_MS = 10_000L
         const val LAST_LESSON = 4
-        const val LOSS_LEVEL = 5
-        const val LOSS_DEPTH = 8
+        const val FAIL_LEVEL = 5
     }
 }

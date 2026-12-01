@@ -11,16 +11,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-/** Une gare du carnet de route. */
+/** Une veillée du recueil : ses contes gagnés, ses étoiles, son coffre. */
 data class StageCard(
     val index: Int,
-    /** Niveaux gagnés dans cette gare (0..10). */
+    /** Contes gagnés dans cette veillée (0..10). */
     val won: Int,
     val stars: Int,
-    /** Tampon obtenu : les dix niveaux sont gagnés. */
+    /** Coffre ouvert : les dix contes sont gagnés. */
     val stamped: Boolean,
-    /** Gare en cours. */
+    /** Veillée en cours. */
     val current: Boolean,
+    /** Titres des contes gagnés, dans l'ordre. */
+    val titles: List<String> = emptyList(),
 )
 
 data class AlbumUiState(
@@ -59,6 +61,11 @@ class AlbumViewModel(
                             .sum(),
                     stamped = won == Campaign.STAGE,
                     current = Campaign.stage(p.level) == i && p.level <= Campaign.LEVELS,
+                    titles =
+                        Campaign.TALES
+                            .drop(from)
+                            .take(won)
+                            .map { it.title },
                 )
             }
         return AlbumUiState(stages, p.totalStars, p.daily.bestStreak, (p.won - Campaign.LEVELS).coerceAtLeast(0))

@@ -1,17 +1,22 @@
 package dev.kevin.kevconte.presentation.feedback
 
 import dev.kevin.kevconte.domain.model.GameSettings
+import dev.kevin.kevconte.domain.model.Level
 import dev.kevin.kevconte.game.BoardFeedback
 import dev.kevin.kit.ui.Haptics
 import dev.kevin.kit.ui.SoundPlayer
 
 /** Noms des sons de la banque (synthétisés par `outils/sons.py`). */
 object Sounds {
-    const val HOP_STEPS = 6
+    /** Une note de kora par image racontée, de plus en plus haute. */
+    const val TELL_STEPS = Level.MAX_PANELS
     const val MUSIC = "musique"
-    const val EXIT = "sortie"
-    const val DEPART = "depart"
-    const val BLOCKED = "bloque"
+    const val DEAL = "donne"
+    const val PICK = "prendre"
+    const val SWAP = "echange"
+    const val PINNED = "cloue"
+    const val CHUTE = "chute"
+    const val STOP = "arret"
     const val UNDO = "annuler"
     const val HINT = "indice"
     const val UI = "interface"
@@ -19,13 +24,13 @@ object Sounds {
     const val DEFEAT = "echec"
     const val CHEST = "coffre"
 
-    fun hop(step: Int) = "monte_$step"
+    fun tell(step: Int) = "note_$step"
 
     fun star(i: Int) = "etoile_$i"
 
     val ALL: List<String> =
-        (0 until HOP_STEPS).map(::hop) +
-            listOf(MUSIC, EXIT, DEPART, BLOCKED, UNDO, HINT, UI, VICTORY, DEFEAT, CHEST) +
+        (0 until TELL_STEPS).map(::tell) +
+            listOf(MUSIC, DEAL, PICK, SWAP, PINNED, CHUTE, STOP, UNDO, HINT, UI, VICTORY, DEFEAT, CHEST) +
             (0..2).map(::star)
 }
 
@@ -38,25 +43,32 @@ class GameFeedback(
     private val sfx: Float get() = settings().sfx.toFloat()
     private val hapticsOn: Boolean get() = settings().haptics
 
-    override fun exit() {
-        sounds.play(Sounds.EXIT, sfx)
-        if (hapticsOn) haptics.click()
-    }
+    override fun deal() = sounds.play(Sounds.DEAL, sfx)
 
-    /** Chaque voyageur qui s'assoit joue une note plus haute que le précédent. */
-    override fun hop(step: Int) {
-        sounds.play(Sounds.hop(step.coerceIn(0, Sounds.HOP_STEPS - 1)), sfx)
+    override fun pick() {
+        sounds.play(Sounds.PICK, sfx)
         if (hapticsOn) haptics.tick()
     }
 
-    override fun depart() {
-        sounds.play(Sounds.DEPART, sfx)
-        if (hapticsOn) haptics.thud(DEPART_THUD)
+    override fun swap() {
+        sounds.play(Sounds.SWAP, sfx)
+        if (hapticsOn) haptics.click()
     }
 
-    override fun blocked() {
-        sounds.play(Sounds.BLOCKED, sfx)
-        if (hapticsOn) haptics.thud(BLOCKED_THUD)
+    override fun pinned() {
+        sounds.play(Sounds.PINNED, sfx)
+        if (hapticsOn) haptics.thud(PINNED_THUD)
+    }
+
+    /** Chaque image racontée joue une note plus haute que la précédente. */
+    override fun tell(step: Int) {
+        sounds.play(Sounds.tell(step.coerceIn(0, Sounds.TELL_STEPS - 1)), sfx)
+        if (hapticsOn) haptics.tick()
+    }
+
+    override fun told(right: Boolean) {
+        sounds.play(if (right) Sounds.CHUTE else Sounds.STOP, sfx)
+        if (hapticsOn) haptics.thud(if (right) CHUTE_THUD else STOP_THUD)
     }
 
     override fun undo() {
@@ -103,7 +115,8 @@ class GameFeedback(
     fun suspend(background: Boolean) = sounds.suspendAll(background)
 
     private companion object {
-        const val DEPART_THUD = 0.5f
-        const val BLOCKED_THUD = 0.8f
+        const val PINNED_THUD = 0.6f
+        const val CHUTE_THUD = 0.4f
+        const val STOP_THUD = 0.8f
     }
 }

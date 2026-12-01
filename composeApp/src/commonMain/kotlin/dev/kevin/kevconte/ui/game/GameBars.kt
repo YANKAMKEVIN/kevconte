@@ -7,9 +7,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -20,95 +23,83 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevconte.domain.campaign.Campaign
 import dev.kevin.kevconte.domain.model.Status
 import dev.kevin.kevconte.game.GameEvent
 import dev.kevin.kevconte.game.GameMode
 import dev.kevin.kevconte.game.GameUiState
 import dev.kevin.kevconte.game.Overlay
+import dev.kevin.kevconte.game.Pointer
 import dev.kevin.kevconte.resources.Res
-import dev.kevin.kevconte.resources.game_beyond
 import dev.kevin.kevconte.resources.game_daily
 import dev.kevin.kevconte.resources.game_hard
 import dev.kevin.kevconte.resources.game_level
 import dev.kevin.kevconte.resources.game_pause
-import dev.kevin.kevconte.resources.game_remaining
-import dev.kevin.kevconte.resources.game_remaining_short
 import dev.kevin.kevconte.resources.tool_hint
-import dev.kevin.kevconte.resources.tool_restart
+import dev.kevin.kevconte.resources.tool_tell
 import dev.kevin.kevconte.resources.tool_undo
-import dev.kevin.kevconte.ui.components.GareIcons
+import dev.kevin.kevconte.ui.components.AppButton
+import dev.kevin.kevconte.ui.components.ButtonStyle
+import dev.kevin.kevconte.ui.components.ConteIcons
 import dev.kevin.kevconte.ui.components.RoundIconButton
 import dev.kevin.kevconte.ui.components.pulse
-import dev.kevin.kevconte.ui.text.stageName
+import dev.kevin.kevconte.ui.theme.ConteColors
+import dev.kevin.kevconte.ui.theme.ConteTheme
 import dev.kevin.kevconte.ui.theme.Dimens
-import dev.kevin.kevconte.ui.theme.GareColors
-import dev.kevin.kevconte.ui.theme.GareTheme
 import dev.kevin.kevconte.ui.theme.Spacing
-import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, voyageurs restants à droite. */
+/** Barre du haut : pause à gauche, numéro et titre du conte au centre, « corsé » à droite s'il y a lieu. */
 @Composable
 fun GameTopBar(
     state: GameUiState,
     onEvent: (GameEvent) -> Unit,
 ) {
-    val remaining = state.game.remaining
-    val remainingLabel = pluralStringResource(Res.plurals.game_remaining, remaining, remaining)
     Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
         RoundIconButton(
-            GareIcons.Pause,
+            ConteIcons.Pause,
             stringResource(Res.string.game_pause),
             { onEvent(GameEvent.PauseClicked) },
             Modifier.align(Alignment.CenterStart).testTag("pause"),
         )
-        Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-            when (val mode = state.mode) {
-                is GameMode.Route -> {
-                    Text(
-                        stringResource(Res.string.game_level, mode.number),
-                        style = GareTheme.type.heading,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    Text(
-                        if (Campaign.isHard(mode.number)) {
-                            stringResource(Res.string.game_hard)
-                        } else if (mode.number > Campaign.LEVELS) {
-                            stringResource(Res.string.game_beyond)
-                        } else {
-                            stringResource(stageName(Campaign.stage(mode.number)))
-                        },
-                        style = GareTheme.type.label,
-                    )
-                }
-                is GameMode.Daily ->
-                    Text(
-                        stringResource(Res.string.game_daily),
-                        style = GareTheme.type.heading,
-                        modifier = Modifier.semantics { heading() },
-                    )
-            }
-        }
         Column(
-            Modifier
-                .align(Alignment.CenterEnd)
-                .clip(CircleShape)
-                .background(GareColors.Paper)
-                .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
-                .clearAndSetSemantics { contentDescription = remainingLabel },
+            Modifier.align(Alignment.Center).padding(horizontal = Dimens.iconButton + Spacing.s),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("$remaining", style = GareTheme.type.number)
-            Text(stringResource(Res.string.game_remaining_short), style = GareTheme.type.caption)
+            val mode = state.mode
+            Text(
+                when (mode) {
+                    is GameMode.Route -> stringResource(Res.string.game_level, mode.number)
+                    is GameMode.Daily -> stringResource(Res.string.game_daily)
+                },
+                style = ConteTheme.type.heading,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(state.game.level.story.title, style = ConteTheme.type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        val mode = state.mode
+        if (mode is GameMode.Route && Campaign.isHard(mode.number)) {
+            Text(
+                stringResource(Res.string.game_hard),
+                style = ConteTheme.type.label.copy(color = ConteColors.Ink),
+                modifier =
+                    Modifier
+                        .align(Alignment.CenterEnd)
+                        .clip(CircleShape)
+                        .background(ConteColors.Gold)
+                        .padding(horizontal = Spacing.m, vertical = Spacing.xs),
+            )
         }
     }
 }
 
-/** Les trois outils, gratuits et sans limite : annuler, indice, recommencer. */
+/**
+ * Sous le pouce : annuler, raconter (la seule action indigo de l'écran), indice. Annuler et l'indice
+ * sont gratuits ; l'indice coûte seulement l'étoile du « sans aide ».
+ */
 @Composable
 fun GameToolBar(
     state: GameUiState,
@@ -116,35 +107,59 @@ fun GameToolBar(
 ) {
     val playing = state.game.status == Status.PLAYING && state.overlay == Overlay.None
     Row(
-        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
-        horizontalArrangement = Arrangement.SpaceEvenly,
+        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.m),
+        horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Tool(
-            GareIcons.Undo,
-            stringResource(Res.string.tool_undo),
-            "annuler",
-            enabled = state.canUndo,
-            urgent = state.deadEnd && state.canUndo,
-        ) { onEvent(GameEvent.UndoClicked) }
-        Tool(GareIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(GareIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
-            onEvent(GameEvent.RestartClicked)
+        Tool(ConteIcons.Undo, stringResource(Res.string.tool_undo), "annuler", enabled = state.canUndo) { onEvent(GameEvent.UndoClicked) }
+        TellButton(state, playing, onEvent)
+        Tool(ConteIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
+    }
+}
+
+/** « Raconter » : il bat doucement quand le tutoriel le montre, une main posée dessus. */
+@Composable
+private fun TellButton(
+    state: GameUiState,
+    playing: Boolean,
+    onEvent: (GameEvent) -> Unit,
+) {
+    val shown = state.pointAt == Pointer.Tell && playing
+    val beat by pulse(shown)
+    Box(contentAlignment = Alignment.Center) {
+        AppButton(
+            stringResource(Res.string.tool_tell),
+            { onEvent(GameEvent.TellClicked) },
+            Modifier
+                .widthIn(min = Dimens.tellWidth)
+                .testTag("raconter")
+                .graphicsLayer {
+                    scaleX = 1f + beat * TELL_GROW
+                    scaleY = 1f + beat * TELL_GROW
+                },
+            ButtonStyle.PRIMARY,
+            enabled = playing,
+        )
+        if (shown) {
+            Icon(
+                ConteIcons.Hand,
+                contentDescription = null,
+                tint = ConteColors.Ink,
+                modifier = Modifier.align(Alignment.BottomEnd).offset(y = Spacing.l + Spacing.l * beat).size(Dimens.hand),
+            )
         }
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en jaune (impasse : il faut annuler). */
+/** Un outil : bouton rond et son nom dessous. */
 @Composable
 private fun Tool(
     icon: ImageVector,
     label: String,
     tag: String,
     enabled: Boolean,
-    urgent: Boolean = false,
     onClick: () -> Unit,
 ) {
-    val beat by pulse(urgent)
     Column(
         Modifier.widthIn(min = Dimens.toolWidth),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -156,19 +171,14 @@ private fun Tool(
             onClick = onClick,
             enabled = enabled,
             size = Dimens.toolButton,
-            background = if (urgent) GareColors.Sun else GareColors.Paper,
-            modifier =
-                Modifier.testTag(tag).graphicsLayer {
-                    scaleX = 1f + beat * URGENT_GROW
-                    scaleY = 1f + beat * URGENT_GROW
-                },
+            modifier = Modifier.testTag(tag),
         )
         Text(
             label,
-            style = GareTheme.type.label.copy(color = if (enabled) GareColors.Ink else GareColors.InkSoft),
+            style = ConteTheme.type.label.copy(color = if (enabled) ConteColors.Ink else ConteColors.InkSoft),
             modifier = Modifier.clearAndSetSemantics {},
         )
     }
 }
 
-private const val URGENT_GROW = 0.12f
+private const val TELL_GROW = 0.06f

@@ -29,12 +29,12 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
+import dev.kevin.kevconte.ui.theme.ConteColors
+import dev.kevin.kevconte.ui.theme.ConteTheme
 import dev.kevin.kevconte.ui.theme.Dimens
-import dev.kevin.kevconte.ui.theme.GareColors
-import dev.kevin.kevconte.ui.theme.GareTheme
 import dev.kevin.kevconte.ui.theme.Spacing
 
-/** Fond de tous les écrans : sable clair qui fonce doucement vers le bas, contenu dans la zone sûre. */
+/** Fond de tous les écrans : papier crème qui fonce doucement vers le bas, contenu dans la zone sûre. */
 @Composable
 fun ScreenBackground(
     modifier: Modifier = Modifier,
@@ -43,7 +43,7 @@ fun ScreenBackground(
     Box(
         modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(GareColors.Sand, GareColors.SandDeep)))
+            .background(Brush.verticalGradient(listOf(ConteColors.Cream, ConteColors.CreamDeep)))
             .safeDrawingPadding(),
         content = content,
     )
@@ -58,15 +58,15 @@ fun Panel(
     Column(
         modifier
             .clip(RoundedCornerShape(Dimens.cardRadius))
-            .background(GareColors.Paper)
-            .border(Dimens.border, GareColors.SandLine, RoundedCornerShape(Dimens.cardRadius))
+            .background(ConteColors.Paper)
+            .border(Dimens.border, ConteColors.Line, RoundedCornerShape(Dimens.cardRadius))
             .padding(Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
         content = content,
     )
 }
 
-/** Écran secondaire (réglages, carnet) : bouton retour, titre, contenu centré de largeur bornée. */
+/** Écran secondaire (réglages, recueil) : bouton retour, titre, contenu centré de largeur bornée. */
 @Composable
 fun MenuScaffold(
     title: String,
@@ -78,8 +78,8 @@ fun MenuScaffold(
     ScreenBackground(Modifier.testTag(tag)) {
         Column(Modifier.fillMaxSize().padding(horizontal = Spacing.l)) {
             Row(Modifier.fillMaxWidth().height(Dimens.topBar), verticalAlignment = Alignment.CenterVertically) {
-                RoundIconButton(GareIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
-                Text(title, style = GareTheme.type.title, modifier = Modifier.padding(start = Spacing.m).semantics { heading() })
+                RoundIconButton(ConteIcons.Back, backLabel, onBack, Modifier.testTag("retour"))
+                Text(title, style = ConteTheme.type.title, modifier = Modifier.padding(start = Spacing.m).semantics { heading() })
             }
             Column(
                 Modifier.widthIn(max = Dimens.contentMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally),
@@ -101,9 +101,9 @@ fun StarRow(
     Row(modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(Spacing.xxs)) {
         repeat(of) { i ->
             Icon(
-                GareIcons.Star,
+                ConteIcons.Star,
                 contentDescription = null,
-                tint = if (i < count) GareColors.Sun else GareColors.InkFaint,
+                tint = if (i < count) ConteColors.Gold else ConteColors.InkFaint,
                 modifier = Modifier.size(size),
             )
         }
@@ -120,14 +120,14 @@ fun ProgressPill(
         modifier
             .height(Dimens.progressBar)
             .clip(CircleShape)
-            .background(GareColors.SandLine),
+            .background(ConteColors.Line),
     ) {
         Box(
             Modifier
                 .fillMaxWidth(fraction.coerceIn(MIN_FILL, 1f))
                 .height(Dimens.progressBar)
                 .clip(CircleShape)
-                .background(Brush.horizontalGradient(listOf(GareColors.Sun, GareColors.SunDeep))),
+                .background(Brush.horizontalGradient(listOf(ConteColors.Gold, ConteColors.GoldDeep))),
         )
     }
 }

@@ -12,6 +12,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -21,16 +22,12 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import dev.kevin.kevconte.di.appModules
 import dev.kevin.kevconte.domain.campaign.Campaign
 import dev.kevin.kevconte.domain.campaign.Daily
-import dev.kevin.kevconte.domain.model.GameState
 import dev.kevin.kevconte.domain.model.Level
-import dev.kevin.kevconte.domain.model.MoveResult
 import dev.kevin.kevconte.domain.model.Progress
-import dev.kevin.kevconte.domain.model.Status
 import dev.kevin.kevconte.domain.repository.ProgressRepository
-import dev.kevin.kevconte.domain.rules.Rules
-import dev.kevin.kevconte.domain.solver.Solver
 import dev.kevin.kevconte.domain.usecase.TodayUseCase
 import dev.kevin.kevconte.presentation.AppConfig
+import dev.kevin.kevconte.presentation.home.HomeViewModel
 import dev.kevin.kit.save.MemoryStore
 import dev.kevin.kit.ui.NoHaptics
 import dev.kevin.kit.ui.NoSounds
@@ -43,14 +40,13 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.minutes
 
 /**
  * Parcours de l'interface complète (bureau, écran de téléphone en portrait) : du premier lancement au
- * premier coffre, avec blocage, échec annulé, pause, reprise, départ du jour, carnet et réglages.
+ * premier coffre, avec récit raté puis corrigé, pause, reprise, indice, conte du jour, recueil et réglages.
  * Puis les contrôles d'ergonomie de la grille QA : écrans avant de jouer, taille des cibles, place du
  * bouton principal, aucun toucher sans effet.
  */
@@ -85,64 +81,75 @@ class AppJourneyTest {
 
     private fun ComposeUiTest.waitGone(tag: String) = waitUntil(timeoutMillis = TIMEOUT) { !exists(tag) }
 
-    private fun ComposeUiTest.tap(tag: String) {
+    /** Touche un bouton ; [scroll] l'amène d'abord à l'écran quand il vit dans un écran qui défile. */
+    private fun ComposeUiTest.tap(
+        tag: String,
+        scroll: Boolean = false,
+    ) {
         waitTag(tag)
+        if (scroll) onNodeWithTag(tag).performScrollTo()
         onNodeWithTag(tag).performClick()
         waitForIdle()
     }
 
-    private fun solution(level: Level): List<Int> = Solver.solve(Rules.initial(level)).moves
-
-    /** Une suite de coups qui mène à l'échec, s'il en existe une courte. */
-    private fun losingLine(
-        state: GameState,
-        depth: Int,
-    ): List<Int>? {
-        if (state.status == Status.LOST) return emptyList()
-        if (depth == 0 || state.status != Status.PLAYING) return null
-        for (id in Rules.exitable(state)) {
-            val next = (Rules.tap(state, id) as MoveResult.Moved).state
-            losingLine(next, depth - 1)?.let { return listOf(id) + it }
+    /** Les échanges (case de départ, case d'arrivée) qui remettent [order] dans l'ordre, case après case. */
+    private fun swaps(order: List<Int>): List<Pair<Int, Int>> {
+        val o = order.toMutableList()
+        val out = ArrayList<Pair<Int, Int>>()
+        for (slot in o.indices) {
+            if (o[slot] == slot) continue
+            val from = o.indexOf(slot)
+            out += from to slot
+            o[from] = o[slot]
+            o[slot] = slot
         }
-        return null
+        return out
     }
 
+    /** Échange deux images d'un toucher sur chacune. */
+    private fun ComposeUiTest.swap(move: Pair<Int, Int>) {
+        tap("case-${move.first}")
+        tap("case-${move.second}")
+    }
+
+    /** Remet les images dans l'ordre puis fait raconter le griot, jusqu'à la victoire. */
     private fun ComposeUiTest.win(
         level: Level,
-        moves: List<Int> = solution(level),
+        order: List<Int> = level.start,
     ) {
-        moves.forEach { tap("bus-$it") }
+        swaps(order).forEach { swap(it) }
+        tap("raconter")
         waitTag("victoire")
     }
 
     @Test
-    fun `du premier lancement au premier coffre, puis depart du jour, carnet et reglages`() =
+    fun `du premier lancement au premier coffre - puis conte du jour - recueil et reglages`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             firstLevels()
-            failThenUndo()
+            failThenFix()
             pauseThenResume()
             reachFirstChest()
             dailyRun()
             albumAndSettings()
         }
 
-    /** Un écran, un bouton : le premier niveau se gagne en un geste. Puis un minibus bloqué le dit. */
+    /** Un écran, un bouton : le premier conte est déjà dans l'ordre, un toucher sur « Raconter » le gagne. */
     private fun ComposeUiTest.firstLevels() {
         waitTag("ecran-accueil")
         assertFalse(exists("jour"))
         tap("jouer")
         waitTag("ecran-partie")
         assertTrue(exists("conseil"))
-        tap("bus-0")
+        tap("raconter")
         waitTag("victoire")
+        assertTrue(exists("chute"))
         assertEquals(2, progress.level)
         assertEquals(listOf(3), progress.stars)
         next()
 
-        val two = Campaign.level(2)
-        val blocked = two.buses.first { !Rules.canExit(Rules.initial(two), it.id) }
-        tap("bus-${blocked.id}")
+        // Conte 2 : la première image est clouée ; la toucher le dit, sans rien changer.
+        tap("case-0")
         assertTrue(exists("conseil"))
         assertNull(progress.run)
         for (n in 2..LAST_LESSON) {
@@ -151,24 +158,28 @@ class AppJourneyTest {
         }
     }
 
-    /** Niveau 5 : un échec s'explique et s'annule d'un toucher ; puis on recommence et on gagne. */
-    private fun ComposeUiTest.failThenUndo() {
+    /** Conte 5 (corsé) : un récit raté s'explique ; on corrige, on gagne avec deux étoiles. */
+    private fun ComposeUiTest.failThenFix() {
         val five = Campaign.level(LAST_LESSON + 1)
-        assertNotNull(losingLine(Rules.initial(five), LOSS_DEPTH)).forEach { tap("bus-$it") }
+        tap("raconter")
         waitTag("echec")
-        tap("annuler-dernier")
+        assertEquals(1, progress.run?.fails)
+        tap("corriger")
         waitGone("echec")
-        tap("recommencer")
-        assertNull(progress.run)
         win(five)
+        assertEquals(2, progress.stars.last())
         next()
     }
 
-    /** Niveau 6 : un coup, pause, accueil ; la partie est gardée et reprend là où elle en était. */
+    /** Conte 6 : un indice, un échange, pause, accueil ; la partie est gardée et reprend là où elle en était. */
     private fun ComposeUiTest.pauseThenResume() {
         val level = Campaign.level(LAST_LESSON + 2)
-        val moves = solution(level)
-        tap("bus-${moves.first()}")
+        val moves = swaps(level.start)
+        val first = moves.first()
+        // Les images sont mélangées : l'indice montre deux images dans le mauvais ordre et coûte une étoile.
+        tap("indice")
+        waitUntil(timeoutMillis = TIMEOUT) { progress.run?.hints == 1 }
+        swap(first)
         tap("pause")
         waitTag("pause-fenetre")
         tap("reprendre")
@@ -176,19 +187,18 @@ class AppJourneyTest {
         tap("pause")
         tap("accueil")
         waitTag("ecran-accueil")
-        assertEquals(listOf(moves.first()), progress.run?.moves)
-        assertTrue(exists("jour"))
+        assertEquals(listOf(first.first * Level.MAX_PANELS + first.second), progress.run?.moves)
+        assertEquals(progress.level > HomeViewModel.DAILY_FROM, exists("jour"))
         tap("jouer")
         waitTag("ecran-partie")
-        assertFalse(exists("bus-${moves.first()}"))
-        tap("indice")
-        waitUntil(timeoutMillis = TIMEOUT) { progress.run?.hints == 1 }
-        win(level, moves.drop(1))
+        moves.drop(1).forEach { swap(it) }
+        tap("raconter")
+        waitTag("victoire")
         assertEquals(1, progress.stars.last())
         next()
     }
 
-    /** Jusqu'au niveau 10 : le coffre de la première gare s'ouvre. */
+    /** Jusqu'au conte 10 : le coffre de la première veillée s'ouvre. */
     private fun ComposeUiTest.reachFirstChest() {
         for (n in LAST_LESSON + 3..Campaign.STAGE) {
             win(Campaign.level(n))
@@ -200,7 +210,7 @@ class AppJourneyTest {
         waitTag("ecran-accueil")
     }
 
-    /** Départ du jour : une victoire fait naître la série, puis il se ferme jusqu'à demain. */
+    /** Conte du jour : une victoire fait naître la série, puis il se ferme jusqu'à demain. */
     private fun ComposeUiTest.dailyRun() {
         val day = GlobalContext.get().get<TodayUseCase>()()
         tap("jour")
@@ -216,12 +226,12 @@ class AppJourneyTest {
     private fun ComposeUiTest.albumAndSettings() {
         tap("carnet")
         waitTag("ecran-carnet")
-        assertTrue(exists("gare-0"))
+        assertTrue(exists("veillee-0"))
         tap("retour")
         waitTag("ecran-accueil")
         tap("reglages")
         waitTag("ecran-reglages")
-        tap("vibrations")
+        tap("vibrations", scroll = true)
         assertFalse(progress.settings.haptics)
         tap("retour")
         waitTag("ecran-accueil")
@@ -233,12 +243,12 @@ class AppJourneyTest {
     }
 
     @Test
-    fun `ergonomie - un seul ecran avant de jouer, bouton principal sous le pouce, cibles d'au moins 44 dp`() =
+    fun `ergonomie - un seul ecran avant de jouer - bouton principal sous le pouce - cibles d'au moins 44 dp`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
 
-            // Le bouton principal : au moins 240 x 52 dp, centré entre 70 et 80 % de la hauteur.
+            // Le bouton principal : au moins 240 x 52 dp, centré entre 72 et 79 % de la hauteur.
             val play = onNodeWithTag("jouer").fetchSemanticsNode()
             assertTrue(play.size.width >= MAIN_WIDTH && play.size.height >= MAIN_HEIGHT, "bouton principal : ${play.size}")
             val center = play.boundsInRoot.center.y / PHONE_HEIGHT
@@ -248,19 +258,19 @@ class AppJourneyTest {
             // Un toucher, et on joue : le plateau est le deuxième écran.
             tap("jouer")
             waitTag("ecran-partie")
-            assertTrue(exists("bus-0"))
-            assertTargets("niveau 1")
+            assertTrue(exists("case-0"))
+            assertTargets("conte 1")
             tap("pause")
             waitTag("pause-fenetre")
             assertTargets("pause")
             tap("reprendre")
-            tap("bus-0")
+            tap("raconter")
             waitTag("victoire")
             assertTargets("victoire")
         }
 
     @Test
-    fun `ergonomie - les cibles restent assez grandes sur les plateaux les plus denses`() =
+    fun `ergonomie - les cibles restent assez grandes sur les contes les plus longs`() =
         runComposeUiTest(testTimeout = TEST_TIMEOUT) {
             setContent { Phone { App() } }
             waitTag("ecran-accueil")
@@ -269,15 +279,14 @@ class AppJourneyTest {
                 waitForIdle()
                 tap("jouer")
                 waitTag("ecran-partie")
-                assertTargets("niveau $level")
-                val lost = losingLine(Rules.initial(Campaign.level(level)), LOSS_DEPTH)
-                if (lost != null) {
-                    lost.forEach { tap("bus-$it") }
-                    waitTag("echec")
-                    assertTargets("échec du niveau $level")
-                    tap("rejouer")
-                    waitGone("echec")
-                }
+                assertTrue(exists("case-${Campaign.level(level).size - 1}"))
+                assertTargets("conte $level")
+                // Les images sont mélangées : le griot s'arrête, la fenêtre d'échec reste lisible.
+                tap("raconter")
+                waitTag("echec")
+                assertTargets("échec du conte $level")
+                tap("rejouer")
+                waitGone("echec")
                 tap("pause")
                 tap("accueil")
                 waitTag("ecran-accueil")
@@ -320,13 +329,12 @@ class AppJourneyTest {
 
     private companion object {
         const val TIMEOUT = 20_000L
-        const val LOSS_DEPTH = 8
         const val LAST_LESSON = 4
         const val MIN_TARGET = 44
         const val MAIN_WIDTH = 240
         const val MAIN_HEIGHT = 52
-        const val MAIN_FROM = 0.70f
-        const val MAIN_TO = 0.80f
+        const val MAIN_FROM = 0.72f
+        const val MAIN_TO = 0.79f
         const val PERCENT = 100
         val TEST_TIMEOUT = 5.minutes
     }

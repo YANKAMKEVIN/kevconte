@@ -1,10 +1,13 @@
 # Conte en désordre (kevconte)
 
-Casse-tête de tri par couleurs dans une gare routière à désengorger. Des minibus encombrent la cour ;
-on touche celui qui a la voie libre, il file au quai, les voyageurs de sa destination montent dans
-l'ordre de la file, et il part une fois plein. La gare est dégagée quand toute la file est partie.
+Casse-tête de logique en images. Les quatre à sept vignettes d'un petit conte sont mélangées : on les
+fait glisser pour les remettre dans l'ordre, puis on demande à Djéli, le lièvre griot, de raconter.
+Si l'ordre est juste, il dit le conte image après image et la chute tombe ; sinon, il s'arrête net sur
+l'image qui cloche et dit pourquoi (« à l'image 4, le canari est encore entier, mais à l'image 2, il est
+déjà cassé ! »). Les contes se passent dans l'Afrique de l'Ouest et centrale d'aujourd'hui : la cour,
+le marché, le fleuve, les champs, la brousse, l'école.
 
-« Conte en désordre » est un nom de travail : le nom public et l'icône restent à choisir.
+« Conte en désordre » est un nom de travail : le nom public reste à choisir.
 
 **Android** : [télécharger la dernière version](https://github.com/YANKAMKEVIN/kevconte/releases/latest/download/kevconte.apk)
 
@@ -14,15 +17,18 @@ Le genre est dominé par des jeux bien faits mais plombés par la publicité. Ce
 et plus juste :
 
 - aucune publicité imposée, pas de vies, pas d'attente, pas de compte, pas de connexion ;
-- annuler, l'indice et recommencer sont gratuits et sans limite ;
-- une impasse est signalée dès qu'elle se crée, et l'indice explique pourquoi il conseille ce minibus ;
-- un échec s'annule d'un toucher ;
-- la couleur n'est jamais seule : chaque destination a son pictogramme, et la palette est vérifiée pour
-  les trois daltonismes.
+- annuler est gratuit et sans limite ; l'indice ne déplace rien, il montre deux images dans le mauvais
+  ordre et dit ce qui le prouve ;
+- un récit raté s'explique en une phrase et se corrige aussitôt, sans vies ni attente ;
+- chaque image porte des faits (le soleil, un canari, une mangue…) qui ne reviennent jamais en arrière :
+  l'ordre juste est unique, et les tests le vérifient pour chaque conte ;
+- la couleur n'est jamais seule : le soleil change aussi de place, les marques ont aussi une forme, et la
+  palette est vérifiée pour les trois daltonismes.
 
-Contenu : 60 niveaux en 6 gares (les 4 premiers apprennent les règles par l'action, une à la fois),
-des niveaux sans fin ensuite, un coffre et un tampon toutes les 10 victoires, des nouveautés annoncées
-à l'avance (minibus longs, étals, voyageurs mystère), et un départ du jour qui fait grandir une série.
+Contenu : 60 contes écrits à la main en 6 veillées (les 4 premiers apprennent les règles par l'action,
+une à la fois), des contes générés sans fin ensuite, un coffre toutes les 10 victoires, des nouveautés
+annoncées à l'avance (contes à cinq, six puis sept images, fin des images clouées), et un conte du jour
+qui fait grandir une série.
 
 ## Architecture
 
@@ -32,20 +38,21 @@ Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Andr
 | --- | --- |
 | `kit:core` | Socle réutilisable, Kotlin pur : hasard reproductible, sauvegarde versionnée, pile d'écrans |
 | `kit:ui` | Socle réutilisable, Compose : vibrations, sons, stockage, retour, veille |
-| `core` | Le jeu en Kotlin pur : règles, solveur, générateur, campagne, sauvegarde, scène animée, déroulé d'une partie |
+| `core` | Le jeu en Kotlin pur : vignettes à faits, règles, vérificateur, 60 contes, générateur, campagne, sauvegarde, scène animée, déroulé d'une partie |
 | `composeApp` | Le jeu à l'écran : ViewModels, navigation, interface Compose partagée |
 | `androidApp` | Coquille Android |
 | `iosApp` | Coquille iOS (projet Xcode généré par XcodeGen) |
 
 Les règles ne connaissent ni l'écran ni l'horloge. La scène (`core/scene`) est une frise chronologique
 en Kotlin pur que l'écran lit à chaque image : le plateau ne redessine que pendant une animation.
-Tous les niveaux sont vérifiés gagnables par le solveur dans les tests.
+Les vignettes sont décrites par des données (décor, personnages, objets et leurs états) que l'écran
+dessine en code ; les tests vérifient que chaque conte n'admet qu'un ordre.
 
 ## Commandes
 
 ```bash
 ./gradlew ktlintCheck detekt                       # style et analyse
-./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, solveur, campagne, sauvegarde, scène)
+./gradlew :kit:core:jvmTest :core:jvmTest          # moteur (règles, vérificateur, contes, campagne, sauvegarde, scène)
 ./gradlew :core:koverVerify                        # couverture du moteur (90 % au moins)
 ./gradlew :composeApp:desktopTest                  # présentation, palette, parcours d'interface complet
 ./gradlew :composeApp:run                          # le jeu dans une fenêtre de bureau

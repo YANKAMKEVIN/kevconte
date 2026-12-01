@@ -167,10 +167,11 @@ class GameController(
                 val c = result.contradiction
                 play(scene.tell(c.late, false, deps.clock()))
                 save()
-                mutable.update { snapshot(it).copy(selected = null, hint = null, pinned = null) }
+                // Les deux images fautives s'allument quand le griot s'arrête, puis la fenêtre explique.
+                mutable.update { snapshot(it).copy(selected = null, hint = null, pinned = null, clash = c) }
                 conclude {
                     deps.feedback.lose()
-                    mutable.update { it.copy(overlay = Overlay.Lost(c), clash = c) }
+                    mutable.update { it.copy(overlay = Overlay.Lost(c)) }
                 }
             }
             TellResult.Ignored -> Unit

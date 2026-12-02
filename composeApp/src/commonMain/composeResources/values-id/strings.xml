@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan dongeng %1$d</string>
+    <string name="home_daily_locked">Dongeng hari ini mulai dongeng %1$d</string>
+    <string name="home_daily_done">Dongeng hari ini selesai</string>
+    <string name="home_daily_pitch">Satu dongeng sehari, sama untuk semua orang</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d dongeng</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Veillées de la route -->
+    <string name="stage_0">Malam di Halaman</string>
+    <string name="stage_1">Malam di Pasar</string>
+    <string name="stage_2">Malam di Tepi Sungai</string>
+    <string name="stage_3">Malam di Ladang</string>
+    <string name="stage_4">Malam di Semak Belukar</string>
+    <string name="stage_5">Malam Besar</string>
+
+    <!-- Partie -->
+    <string name="game_level">Dongeng %1$d</string>
+    <string name="game_daily">Dongeng hari ini</string>
+    <string name="game_hard">Sulit</string>
+    <string name="game_beyond">Melampaui malam-malam dongeng</string>
+    <string name="game_pause">Jeda</string>
+    <string name="panel_label">Gambar %1$d. %2$s</string>
+    <string name="panel_selected">terpilih</string>
+    <string name="panel_pinned">terpaku di tempatnya</string>
+    <string name="panel_hinted">ditunjukkan petunjuk</string>
+    <string name="panel_clash">tidak cocok</string>
+    <string name="tool_undo">Urungkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_tell">Ceritakan</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tell">Dongengnya sudah urut. Ketuk “Ceritakan”!</string>
+    <string name="lesson_swap">Dua gambar tertukar: seret satu ke atas yang lain.</string>
+    <string name="lesson_clues">Lihat mataharinya: terbit, naik, lalu terbenam.</string>
+    <string name="lesson_stop">Kalau urutannya janggal, sang griot berhenti dan memberi tahu alasannya.</string>
+    <string name="hint_ready">Semuanya cocok: biarkan sang griot bercerita!</string>
+    <string name="pinned_tap">Gambar terpaku: sudah di tempatnya.</string>
+    <string name="selected_tap">Ketuk gambar lain untuk menukarnya.</string>
+    <string name="told_caption">“%1$s”</string>
+    <string name="upcoming">Dongeng %1$d: %2$s</string>
+    <string name="feature_five">dongeng lima gambar</string>
+    <string name="feature_no_pin">tidak ada lagi gambar terpaku</string>
+    <string name="feature_six">dongeng enam gambar</string>
+    <string name="feature_seven">dongeng tujuh gambar</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Permainanmu tersimpan, tiap pertukaran.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Ulangi</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Diceritakan dengan baik!</string>
+    <string name="win_title_1">Cerita yang hebat!</string>
+    <string name="win_title_2">Dongengnya pas!</string>
+    <string name="win_title_3">Bravo, pendongeng!</string>
+    <string name="win_title_4">Ini dia akhirnya!</string>
+    <string name="win_title_5">Semuanya bersambung!</string>
+    <string name="win_title_6">Malam yang indah!</string>
+    <string name="win_title_7">Sang griot bertepuk tangan!</string>
+    <string name="win_praise_3">Tanpa petunjuk, tanpa salah cerita: sempurna.</string>
+    <string name="win_praise_2">Tanpa satu pun petunjuk: jeli sekali.</string>
+    <string name="win_praise_1">Dongengnya pas, dengan sedikit bantuan.</string>
+    <string name="win_chute">Dan akhirnya: “%1$s”</string>
+    <string name="win_chest_open">Peti terbuka! “%1$s” masuk ke kumpulanmu.</string>
+    <string name="win_unlock">Di dongeng berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Sang griot berhenti!</string>
+    <string name="lost_fix">Perbaiki</string>
+    <string name="lost_restart">Ulangi</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Gambar-gambar sebuah dongeng kecil diacak. Seret satu gambar ke gambar lain untuk menukarnya.</string>
+    <string name="how_2">Waktu tidak berjalan mundur: kendi pecah tidak bisa utuh lagi, dan matahari terbit sebelum terbenam.</string>
+    <string name="how_3">Ketuk “Ceritakan”: kalau urutannya benar, sang griot menceritakan dongeng sampai akhir. Kalau tidak, ia berhenti dan bilang apa yang janggal.</string>
+    <string name="how_4">Urungkan itu gratis dan tanpa batas. Petunjuk menunjukkan dua gambar yang urutannya salah.</string>
+    <string name="settings_fair">Di sini tidak ada iklan paksa, nyawa, waktu tunggu, atau akun. Semuanya bisa dimainkan tanpa internet.</string>
+    <string name="settings_reset">Hapus kemajuanku</string>
+    <string name="settings_reset_confirm">Ketuk lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Recueil -->
+    <string name="album_title">Kumpulan Dongeng</string>
+    <string name="album_progress">%1$d / %2$d dongeng</string>
+    <string name="album_locked">Terbuka di dongeng %1$d</string>
+    <string name="album_stamp_done">Peti terbuka</string>
+    <string name="album_stamp_todo">Peti untuk dimenangkan</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d dongeng dimenangkan melampaui malam-malam dongeng.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

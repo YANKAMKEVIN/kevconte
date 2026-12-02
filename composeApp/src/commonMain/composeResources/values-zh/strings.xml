@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第%1$d个故事</string>
+    <string name="home_daily_locked">第%1$d个故事后开放每日故事</string>
+    <string name="home_daily_done">每日故事已完成</string>
+    <string name="home_daily_pitch">每天一个故事，人人相同</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再讲%1$d个故事开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续%1$d天</item>
+    </plurals>
+
+    <!-- Veillées de la route -->
+    <string name="stage_0">院子里的夜晚</string>
+    <string name="stage_1">集市上的夜晚</string>
+    <string name="stage_2">河边的夜晚</string>
+    <string name="stage_3">田野里的夜晚</string>
+    <string name="stage_4">草原上的夜晚</string>
+    <string name="stage_5">盛大的夜晚</string>
+
+    <!-- Partie -->
+    <string name="game_level">第%1$d个故事</string>
+    <string name="game_daily">每日故事</string>
+    <string name="game_hard">有挑战</string>
+    <string name="game_beyond">夜晚之外</string>
+    <string name="game_pause">暂停</string>
+    <string name="panel_label">第%1$d张图。%2$s</string>
+    <string name="panel_selected">已选中</string>
+    <string name="panel_pinned">已钉在原位</string>
+    <string name="panel_hinted">提示所指</string>
+    <string name="panel_clash">顺序不对</string>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_tell">讲述</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tell">故事已经排好了。点“讲述”！</string>
+    <string name="lesson_swap">有两张图颠倒了：把一张拖到另一张上。</string>
+    <string name="lesson_clues">看太阳：它升起，爬高，然后落下。</string>
+    <string name="lesson_stop">如果顺序不对，说书人会停下来告诉你原因。</string>
+    <string name="hint_ready">一切都对上了：让说书人讲吧！</string>
+    <string name="pinned_tap">这张图钉住了：它已经在正确的位置。</string>
+    <string name="selected_tap">再点另一张图来交换它们。</string>
+    <string name="told_caption">“%1$s”</string>
+    <string name="upcoming">第%1$d个故事：%2$s</string>
+    <string name="feature_five">五张图的故事</string>
+    <string name="feature_no_pin">不再有钉住的图</string>
+    <string name="feature_six">六张图的故事</string>
+    <string name="feature_seven">七张图的故事</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的进度每交换一次都会保存。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">讲得好！</string>
+    <string name="win_title_1">好精彩的故事！</string>
+    <string name="win_title_2">故事对了！</string>
+    <string name="win_title_3">太棒了，讲故事的人！</string>
+    <string name="win_title_4">结局来了！</string>
+    <string name="win_title_5">环环相扣！</string>
+    <string name="win_title_6">美好的夜晚！</string>
+    <string name="win_title_7">说书人鼓掌了！</string>
+    <string name="win_praise_3">没用提示，也没讲错：完美。</string>
+    <string name="win_praise_2">一次提示都没用：眼力真好。</string>
+    <string name="win_praise_1">故事对了，靠了一点帮助。</string>
+    <string name="win_chute">结局是：“%1$s”</string>
+    <string name="win_chest_open">宝箱打开了！“%1$s”收进了你的故事集。</string>
+    <string name="win_unlock">下一个故事：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Échec -->
+    <string name="lost_title">说书人停下了！</string>
+    <string name="lost_fix">修改</string>
+    <string name="lost_restart">重新开始</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">一个小故事的图片被打乱了。把一张拖到另一张上就能交换。</string>
+    <string name="how_2">时间不会倒流：摔碎的陶罐粘不回去，太阳先升起后落下。</string>
+    <string name="how_3">点“讲述”：顺序对了，说书人就把故事一直讲到结局。不对的话，他会停下来说哪里不对。</string>
+    <string name="how_4">撤销免费，次数不限。提示会指出两张顺序错误的图。</string>
+    <string name="settings_fair">这里没有强制广告，没有体力，不用等待，也不用账号。全部可以离线玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次清除全部</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Recueil -->
+    <string name="album_title">故事集</string>
+    <string name="album_progress">%1$d / %2$d 个故事</string>
+    <string name="album_locked">第%1$d个故事开放</string>
+    <string name="album_stamp_done">宝箱已开</string>
+    <string name="album_stamp_todo">宝箱待赢</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最长连续：%1$d天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另有%1$d个夜晚之外赢得的故事。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>

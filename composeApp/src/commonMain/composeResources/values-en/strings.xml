@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume tale %1$d</string>
+    <string name="home_daily_locked">Tale of the day from tale %1$d</string>
+    <string name="home_daily_done">Tale of the day solved</string>
+    <string name="home_daily_pitch">One tale a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d tale</item>
+        <item quantity="other">Chest in %1$d tales</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Veillées de la route -->
+    <string name="stage_0">Evenings in the Yard</string>
+    <string name="stage_1">Evenings at the Market</string>
+    <string name="stage_2">Evenings by the River</string>
+    <string name="stage_3">Evenings in the Fields</string>
+    <string name="stage_4">Evenings in the Bush</string>
+    <string name="stage_5">The Great Evening</string>
+
+    <!-- Partie -->
+    <string name="game_level">Tale %1$d</string>
+    <string name="game_daily">Tale of the day</string>
+    <string name="game_hard">Tricky</string>
+    <string name="game_beyond">Beyond the evenings</string>
+    <string name="game_pause">Pause</string>
+    <string name="panel_label">Picture %1$d. %2$s</string>
+    <string name="panel_selected">selected</string>
+    <string name="panel_pinned">pinned in place</string>
+    <string name="panel_hinted">shown by the hint</string>
+    <string name="panel_clash">out of order</string>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_tell">Tell</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tell">The tale is already in order. Tap “Tell”!</string>
+    <string name="lesson_swap">Two pictures are swapped: drag one onto the other.</string>
+    <string name="lesson_clues">Watch the sun: it rises, climbs, then sets.</string>
+    <string name="lesson_stop">If the order is wrong, the griot stops and tells you why.</string>
+    <string name="hint_ready">It all fits: let the griot tell it!</string>
+    <string name="pinned_tap">Pinned picture: it's already in its place.</string>
+    <string name="selected_tap">Tap another picture to swap them.</string>
+    <string name="told_caption">“%1$s”</string>
+    <string name="upcoming">Tale %1$d: %2$s</string>
+    <string name="feature_five">tales with five pictures</string>
+    <string name="feature_no_pin">no more pinned pictures</string>
+    <string name="feature_six">tales with six pictures</string>
+    <string name="feature_seven">tales with seven pictures</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your game is saved, swap by swap.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Well told!</string>
+    <string name="win_title_1">What a story!</string>
+    <string name="win_title_2">The tale rings true!</string>
+    <string name="win_title_3">Bravo, storyteller!</string>
+    <string name="win_title_4">And there's the twist!</string>
+    <string name="win_title_5">It all flows!</string>
+    <string name="win_title_6">What an evening!</string>
+    <string name="win_title_7">The griot applauds!</string>
+    <string name="win_praise_3">No hints, no failed telling: perfect.</string>
+    <string name="win_praise_2">Not a single hint: well spotted.</string>
+    <string name="win_praise_1">The tale is right, with a little help.</string>
+    <string name="win_chute">And the ending: “%1$s”</string>
+    <string name="win_chest_open">Chest open! “%1$s” joins your collection.</string>
+    <string name="win_unlock">Next tale: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Échec -->
+    <string name="lost_title">The griot stops!</string>
+    <string name="lost_fix">Fix it</string>
+    <string name="lost_restart">Start over</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">The pictures of a little tale are shuffled. Drag one onto another to swap them.</string>
+    <string name="how_2">Time doesn't run backwards: a broken pot can't be mended, and the sun rises before it sets.</string>
+    <string name="how_3">Tap “Tell”: if the order is right, the griot tells the tale all the way to the ending. If not, he stops and says what's wrong.</string>
+    <string name="how_4">Undo is free and unlimited. The hint shows two pictures in the wrong order.</string>
+    <string name="settings_fair">No forced ads, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Recueil -->
+    <string name="album_title">Book of Tales</string>
+    <string name="album_progress">%1$d / %2$d tales</string>
+    <string name="album_locked">Opens at tale %1$d</string>
+    <string name="album_stamp_done">Chest opened</string>
+    <string name="album_stamp_todo">Chest to win</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d tale won beyond the evenings.</item>
+        <item quantity="other">And %1$d tales won beyond the evenings.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>

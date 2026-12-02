@@ -20,7 +20,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevconte.domain.text.Explain
 import dev.kevin.kevconte.game.GameEvent
 import dev.kevin.kevconte.game.Overlay
 import dev.kevin.kevconte.resources.Res
@@ -37,6 +36,7 @@ import dev.kevin.kevconte.ui.components.ButtonStyle
 import dev.kevin.kevconte.ui.components.Mascot
 import dev.kevin.kevconte.ui.components.Mood
 import dev.kevin.kevconte.ui.components.Panel
+import dev.kevin.kevconte.ui.text.rememberGriot
 import dev.kevin.kevconte.ui.theme.ConteColors
 import dev.kevin.kevconte.ui.theme.ConteTheme
 import dev.kevin.kevconte.ui.theme.Dimens
@@ -114,6 +114,7 @@ fun LostOverlay(
     onEvent: (GameEvent) -> Unit,
 ) {
     val c = overlay.contradiction
+    val griot = rememberGriot()
     Scrim(Modifier.testTag("echec")) {
         Column(
             Modifier
@@ -132,13 +133,13 @@ fun LostOverlay(
                     modifier = Modifier.fillMaxWidth().semantics { heading() },
                 )
                 Text(
-                    Explain.stop(c),
+                    griot.stop(c),
                     style = ConteTheme.type.bodyStrong,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Text(
-                    Explain.rule(c),
+                    griot.rule(c),
                     style = ConteTheme.type.body,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),

@@ -1,5 +1,6 @@
 package dev.kevin.kevconte.domain.rules
 
+import dev.kevin.kevconte.domain.model.Caption
 import dev.kevin.kevconte.domain.model.Contradiction
 import dev.kevin.kevconte.domain.model.GameState
 import dev.kevin.kevconte.domain.model.Level
@@ -100,17 +101,21 @@ object Rules {
         order: List<Int>,
     ): Contradiction? = contradictions(story, order).firstOrNull()
 
-    /** Un conte est jouable s'il a 3 à 8 vignettes, des objets de même nature d'une vignette à l'autre, et des états valides. */
+    /**
+     * Un conte est jouable s'il a 3 à 8 vignettes, des objets de même nature d'une vignette à l'autre,
+     * des états valides et, pour un conte écrit, chaque phrase à sa vignette.
+     */
     fun validate(story: Story): String? {
         val first = story.panels.firstOrNull() ?: return "Conte vide"
         val kinds = first.things.map { it.kind }
         return when {
             story.size !in MIN_PANELS..Level.MAX_PANELS -> "Nombre de vignettes hors limites"
             story.panels.any { p -> p.things.map { it.kind } != kinds } -> "Objets différents d'une vignette à l'autre"
-            story.panels.any { it.sky !in ThingKind.SOLEIL.states.indices } -> "Ciel invalide"
-            story.panels.any { p -> p.things.any { it.state !in it.kind.states.indices } } -> "État d'objet invalide"
+            story.panels.any { it.sky !in 0 until ThingKind.SOLEIL.states } -> "Ciel invalide"
+            story.panels.any { p -> p.things.any { it.state !in 0 until it.kind.states } } -> "État d'objet invalide"
             story.panels.any { p -> p.actors.any { it.x !in 0f..1f } || p.things.any { it.x !in 0f..1f } } -> "Position hors de la vignette"
-            story.panels.any { it.caption.isBlank() } -> "Vignette sans phrase"
+            story.panels.withIndex().any { (i, p) -> (p.caption as? Caption.Written)?.let { it.beat != i } == true } ->
+                "Vignette sans sa phrase"
             else -> null
         }
     }

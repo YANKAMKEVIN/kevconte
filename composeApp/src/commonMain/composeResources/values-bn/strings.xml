@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যাও</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">গল্প %1$d আবার শুরু করো</string>
+    <string name="home_daily_locked">আজকের গল্প, গল্প %1$d থেকে</string>
+    <string name="home_daily_done">আজকের গল্প শেষ</string>
+    <string name="home_daily_pitch">রোজ একটি গল্প, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">আর %1$dটি গল্প পরে সিন্দুক</item>
+        <item quantity="other">আর %1$dটি গল্প পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Veillées de la route -->
+    <string name="stage_0">উঠোনের সন্ধ্যা</string>
+    <string name="stage_1">হাটের সন্ধ্যা</string>
+    <string name="stage_2">নদীর ধারের সন্ধ্যা</string>
+    <string name="stage_3">মাঠের সন্ধ্যা</string>
+    <string name="stage_4">বনের সন্ধ্যা</string>
+    <string name="stage_5">বড় আসর</string>
+
+    <!-- Partie -->
+    <string name="game_level">গল্প %1$d</string>
+    <string name="game_daily">আজকের গল্প</string>
+    <string name="game_hard">কঠিন</string>
+    <string name="game_beyond">সন্ধ্যার আসর পেরিয়ে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="panel_label">ছবি %1$d। %2$s</string>
+    <string name="panel_selected">বাছাই করা</string>
+    <string name="panel_pinned">নিজের জায়গায় আটকানো</string>
+    <string name="panel_hinted">সংকেতে দেখানো</string>
+    <string name="panel_clash">গোলমাল আছে</string>
+    <string name="tool_undo">ফিরিয়ে নাও</string>
+    <string name="tool_hint">সংকেত</string>
+    <string name="tool_tell">বলো</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tell">গল্প আগে থেকেই ক্রমে আছে। “বলো” চাপো!</string>
+    <string name="lesson_swap">দুটি ছবি উল্টে আছে: একটিকে অন্যটির ওপর টেনে আনো।</string>
+    <string name="lesson_clues">সূর্যকে দেখো: সে ওঠে, ওপরে চড়ে, তারপর অস্ত যায়।</string>
+    <string name="lesson_stop">ক্রমে গোলমাল থাকলে কথক থেমে গিয়ে বলেন কেন।</string>
+    <string name="hint_ready">সব মিলে গেছে: কথককে বলতে দাও!</string>
+    <string name="pinned_tap">আটকানো ছবি: এটি আগে থেকেই নিজের জায়গায়।</string>
+    <string name="selected_tap">অদলবদল করতে আরেকটি ছবি ছোঁও।</string>
+    <string name="told_caption">“%1$s”</string>
+    <string name="upcoming">গল্প %1$d: %2$s</string>
+    <string name="feature_five">পাঁচ ছবির গল্প</string>
+    <string name="feature_no_pin">আর কোনো আটকানো ছবি নেই</string>
+    <string name="feature_six">ছয় ছবির গল্প</string>
+    <string name="feature_seven">সাত ছবির গল্প</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">প্রতিটি অদলবদলের সঙ্গে তোমার খেলা সংরক্ষিত হয়।</string>
+    <string name="pause_resume">আবার শুরু করো</string>
+    <string name="pause_restart">নতুন করে শুরু করো</string>
+    <string name="pause_home">মূল পাতা</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">চমৎকার বলেছ!</string>
+    <string name="win_title_1">কী দারুণ গল্প!</string>
+    <string name="win_title_2">গল্প ঠিক মিলেছে!</string>
+    <string name="win_title_3">সাবাশ, গল্পকার!</string>
+    <string name="win_title_4">আর এল শেষটা!</string>
+    <string name="win_title_5">সব জুড়ে গেছে!</string>
+    <string name="win_title_6">কী সুন্দর সন্ধ্যা!</string>
+    <string name="win_title_7">কথক হাততালি দিচ্ছেন!</string>
+    <string name="win_praise_3">কোনো সংকেত নেই, কোনো ভুল নেই: নিখুঁত।</string>
+    <string name="win_praise_2">একটিও সংকেত নয়: দারুণ চোখ।</string>
+    <string name="win_praise_1">গল্প ঠিক মিলেছে, একটু সাহায্য নিয়ে।</string>
+    <string name="win_chute">আর শেষটা: “%1$s”</string>
+    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” তোমার সংকলনে যোগ হলো।</string>
+    <string name="win_unlock">পরের গল্পে: %1$s।</string>
+    <string name="win_continue">এগিয়ে চলো</string>
+
+    <!-- Échec -->
+    <string name="lost_title">কথক থেমে গেলেন!</string>
+    <string name="lost_fix">ঠিক করো</string>
+    <string name="lost_restart">নতুন করে শুরু করো</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ প্রভাব</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবে</string>
+    <string name="how_1">একটি ছোট গল্পের ছবিগুলো এলোমেলো করা আছে। অদলবদল করতে একটিকে অন্যটির ওপর টেনে আনো।</string>
+    <string name="how_2">সময় পেছনে চলে না: ভাঙা কলসি আর জোড়া লাগে না, আর সূর্য অস্ত যাওয়ার আগে ওঠে।</string>
+    <string name="how_3">“বলো” চাপো: ক্রম ঠিক থাকলে কথক গল্পটি শেষ পর্যন্ত বলেন। না হলে তিনি থেমে বলেন কোথায় গোলমাল।</string>
+    <string name="how_4">ফিরিয়ে নেওয়া বিনামূল্যে এবং সীমাহীন। সংকেত ভুল ক্রমের দুটি ছবি দেখায়।</string>
+    <string name="settings_fair">এখানে জোর করে বিজ্ঞাপন নেই, জীবন নেই, অপেক্ষা নেই, অ্যাকাউন্ট নেই। সবকিছু ইন্টারনেট ছাড়াই চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছে ফেলো</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছোঁও</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Recueil -->
+    <string name="album_title">গল্পের সংকলন</string>
+    <string name="album_progress">%1$d / %2$dটি গল্প</string>
+    <string name="album_locked">গল্প %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিন্দুক খোলা</string>
+    <string name="album_stamp_todo">সিন্দুক জেতা বাকি</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা টানা ধারা: %1$d দিন</item>
+        <item quantity="other">সেরা টানা ধারা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর সন্ধ্যার আসর পেরিয়ে জেতা %1$dটি গল্প।</item>
+        <item quantity="other">আর সন্ধ্যার আসর পেরিয়ে জেতা %1$dটি গল্প।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

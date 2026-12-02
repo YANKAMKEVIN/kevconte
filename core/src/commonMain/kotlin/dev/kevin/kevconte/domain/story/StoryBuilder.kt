@@ -3,12 +3,15 @@ package dev.kevin.kevconte.domain.story
 import dev.kevin.kevconte.domain.model.Actor
 import dev.kevin.kevconte.domain.model.ActorKind
 import dev.kevin.kevconte.domain.model.Backdrop
+import dev.kevin.kevconte.domain.model.Caption
 import dev.kevin.kevconte.domain.model.Face
 import dev.kevin.kevconte.domain.model.Panel
 import dev.kevin.kevconte.domain.model.Pose
 import dev.kevin.kevconte.domain.model.Story
+import dev.kevin.kevconte.domain.model.TaleId
 import dev.kevin.kevconte.domain.model.Thing
 import dev.kevin.kevconte.domain.model.ThingKind
+import dev.kevin.kevconte.domain.model.Title
 
 /** Regarde à gauche. */
 const val L = -1
@@ -17,10 +20,13 @@ const val L = -1
 const val R = 1
 
 /**
- * Petit langage pour écrire un conte : on pose le décor (personnages, objets, ciel), puis chaque vignette
+ * Petit langage pour mettre en scène un conte : on pose le décor (personnages, objets, ciel), puis chaque vignette
  * ne dit que ce qui change. Les vignettes sont donc cumulatives : un objet cassé le reste tant qu'on ne dit rien.
+ * Les phrases du griot sont dans le recueil de chaque langue ([tale] : conte écrit dont on met les vignettes en scène).
  */
-class StoryBuilder internal constructor() {
+class StoryBuilder internal constructor(
+    private val tale: TaleId?,
+) {
     private var sky = 0
     private val actors = LinkedHashMap<ActorKind, Actor>()
     private val things = ArrayList<Thing>()
@@ -76,9 +82,15 @@ class StoryBuilder internal constructor() {
         state: Int,
     ) = thing(kind, state = state)
 
+    /** Une vignette d'un conte écrit : les changements ; sa phrase est la suivante du conte dans le recueil. */
+    fun beat(changes: StoryBuilder.() -> Unit = {}) {
+        val tale = requireNotNull(tale) { "Un conte généré donne sa phrase à chaque vignette" }
+        beat(Caption.Written(tale, panels.size), changes)
+    }
+
     /** Une vignette : les changements, puis la phrase du griot. */
-    fun beat(
-        caption: String,
+    internal fun beat(
+        caption: Caption,
         changes: StoryBuilder.() -> Unit = {},
     ) {
         changes()
@@ -90,9 +102,16 @@ class StoryBuilder internal constructor() {
     }
 }
 
-/** Écrit un conte : [setup] pose le décor et enchaîne les vignettes. */
+/** Met en scène le conte écrit [tale] : [setup] pose le décor et enchaîne les vignettes. */
 fun conte(
-    title: String,
+    tale: TaleId,
     backdrop: Backdrop,
     setup: StoryBuilder.() -> Unit,
-): Story = Story(title, backdrop, StoryBuilder().apply(setup).panels.toList())
+): Story = Story(Title.Written(tale), backdrop, StoryBuilder(tale).apply(setup).panels.toList())
+
+/** Met en scène un conte généré : chaque vignette reçoit sa phrase de [setup]. */
+internal fun generated(
+    title: Title.Generated,
+    backdrop: Backdrop,
+    setup: StoryBuilder.() -> Unit,
+): Story = Story(title, backdrop, StoryBuilder(null).apply(setup).panels.toList())

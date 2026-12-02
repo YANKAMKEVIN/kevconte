@@ -34,8 +34,10 @@ import dev.kevin.kevconte.resources.how_2
 import dev.kevin.kevconte.resources.how_3
 import dev.kevin.kevconte.resources.how_4
 import dev.kevin.kevconte.resources.how_title
+import dev.kevin.kevconte.resources.language_device
 import dev.kevin.kevconte.resources.settings_fair
 import dev.kevin.kevconte.resources.settings_haptics
+import dev.kevin.kevconte.resources.settings_language
 import dev.kevin.kevconte.resources.settings_music
 import dev.kevin.kevconte.resources.settings_reset
 import dev.kevin.kevconte.resources.settings_reset_confirm
@@ -48,6 +50,7 @@ import dev.kevin.kevconte.ui.components.Panel
 import dev.kevin.kevconte.ui.theme.ConteColors
 import dev.kevin.kevconte.ui.theme.ConteTheme
 import dev.kevin.kevconte.ui.theme.Spacing
+import dev.kevin.kit.ui.i18n.LanguageChoices
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -86,6 +89,14 @@ fun SettingsScreenContent(
                         colors = SwitchDefaults.colors(checkedTrackColor = ConteColors.Action, checkedThumbColor = ConteColors.White),
                     )
                 }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                Text(
+                    stringResource(Res.string.settings_language),
+                    style = ConteTheme.type.heading,
+                    modifier = Modifier.semantics { heading() },
+                )
+                LanguageChoices(stringResource(Res.string.language_device), ConteTheme.type.bodyStrong, ConteColors.Action)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = ConteTheme.type.heading, modifier = Modifier.semantics { heading() })

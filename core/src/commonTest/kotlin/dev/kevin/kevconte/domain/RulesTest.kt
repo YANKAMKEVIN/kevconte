@@ -7,6 +7,7 @@ import dev.kevin.kevconte.domain.model.MoveResult
 import dev.kevin.kevconte.domain.model.Panel
 import dev.kevin.kevconte.domain.model.Status
 import dev.kevin.kevconte.domain.model.Story
+import dev.kevin.kevconte.domain.model.TaleId
 import dev.kevin.kevconte.domain.model.TellResult
 import dev.kevin.kevconte.domain.model.ThingKind
 import dev.kevin.kevconte.domain.rules.Rules
@@ -97,11 +98,11 @@ class RulesTest {
     @Test
     fun `les objets du decor ne prouvent rien`() {
         val story =
-            conte("Décor", Backdrop.COUR) {
+            conte(TaleId.FLEUR_KOFI, Backdrop.COUR) {
                 thing(ThingKind.TAMBOUR, 0.3f)
                 thing(ThingKind.BALLON, 0.6f)
-                beat("Un.")
-                beat("Deux.") { set(ThingKind.BALLON, 1) }
+                beat()
+                beat { set(ThingKind.BALLON, 1) }
             }
         assertEquals(setOf(Rules.SKY, 1), Rules.facts(story.panels[0]).keys)
         assertEquals(1, Rules.after(story.panels[1], story.panels[0]))
@@ -119,7 +120,7 @@ class RulesTest {
     fun `la validation refuse chaque defaut`() {
         val p = SUN_AND_POT.panels
 
-        fun tale(panels: List<Panel>) = Story("x", Backdrop.COUR, panels)
+        fun tale(panels: List<Panel>) = Story(SUN_AND_POT.title, Backdrop.COUR, panels)
         assertEquals("Conte vide", Rules.validate(tale(emptyList())))
         assertEquals("Nombre de vignettes hors limites", Rules.validate(tale(p.take(2))))
         assertEquals("Nombre de vignettes hors limites", Rules.validate(tale(p + p + p)))
@@ -131,7 +132,7 @@ class RulesTest {
         assertEquals("Position hors de la vignette", Rules.validate(tale(p + p[0].copy(things = listOf(farThing)))))
         val farActor = p[0].actors[0].copy(x = -0.1f)
         assertEquals("Position hors de la vignette", Rules.validate(tale(p + p[0].copy(actors = listOf(farActor)))))
-        assertEquals("Vignette sans phrase", Rules.validate(tale(p + p[0].copy(caption = " "))))
+        assertEquals("Vignette sans sa phrase", Rules.validate(tale(p + p[0])))
     }
 }
 

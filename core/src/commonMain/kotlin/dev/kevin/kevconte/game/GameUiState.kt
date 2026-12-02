@@ -2,8 +2,10 @@ package dev.kevin.kevconte.game
 
 import dev.kevin.kevconte.domain.campaign.Feature
 import dev.kevin.kevconte.domain.campaign.Lesson
+import dev.kevin.kevconte.domain.model.Caption
 import dev.kevin.kevconte.domain.model.Contradiction
 import dev.kevin.kevconte.domain.model.GameState
+import dev.kevin.kevconte.domain.model.Title
 import dev.kevin.kevconte.domain.session.Hint
 
 /** Ce qu'on joue : un niveau de la route, ou le conte du jour. */
@@ -35,9 +37,9 @@ sealed interface Overlay {
         val unlocks: Feature?,
         /** Série de jours après ce conte du jour, ou 0 sur la route. */
         val streak: Int,
-        /** Titre du conte et sa chute, rappelés dans la fenêtre. */
-        val story: String,
-        val chute: String,
+        /** Titre du conte et sa chute, rappelés dans la fenêtre (l'écran les dit dans la langue du joueur). */
+        val story: Title,
+        val chute: Caption,
     ) : Overlay
 
     /** Le griot s'est arrêté : ce qui cloche, et la règle oubliée. */

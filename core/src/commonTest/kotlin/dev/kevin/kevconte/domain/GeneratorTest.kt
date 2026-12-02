@@ -2,11 +2,14 @@ package dev.kevin.kevconte.domain
 
 import dev.kevin.kevconte.domain.generator.Shuffle
 import dev.kevin.kevconte.domain.generator.StoryGenerator
+import dev.kevin.kevconte.domain.model.Caption
+import dev.kevin.kevconte.domain.model.Title
 import dev.kevin.kevconte.domain.rules.Rules
 import dev.kevin.kevconte.domain.solver.Solver
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
 import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -26,7 +29,10 @@ class GeneratorTest {
                         .first()
                         .things.size in 1..3,
                 )
-                assertTrue(story.panels.all { p -> p.actors.size == 2 && p.caption.isNotBlank() })
+                assertTrue(story.panels.all { p -> p.actors.size == 2 })
+                assertIs<Caption.Opening>(story.panels[0].caption)
+                assertEquals(1, story.panels.count { (it.caption as? Caption.Step)?.ending != null })
+                assertIs<Title.Generated>(story.title)
             }
         }
     }

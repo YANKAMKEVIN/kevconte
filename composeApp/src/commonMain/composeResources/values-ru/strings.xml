@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить сказку %1$d</string>
+    <string name="home_daily_locked">Сказка дня — со сказки %1$d</string>
+    <string name="home_daily_done">Сказка дня разгадана</string>
+    <string name="home_daily_pitch">Одна сказка в день, одна для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d сказку</item>
+        <item quantity="few">Сундук через %1$d сказки</item>
+        <item quantity="many">Сундук через %1$d сказок</item>
+        <item quantity="other">Сундук через %1$d сказки</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Veillées de la route -->
+    <string name="stage_0">Вечера во дворе</string>
+    <string name="stage_1">Вечера на рынке</string>
+    <string name="stage_2">Вечера у реки</string>
+    <string name="stage_3">Вечера в поле</string>
+    <string name="stage_4">Вечера в саванне</string>
+    <string name="stage_5">Большой вечер</string>
+
+    <!-- Partie -->
+    <string name="game_level">Сказка %1$d</string>
+    <string name="game_daily">Сказка дня</string>
+    <string name="game_hard">Трудная</string>
+    <string name="game_beyond">За пределами вечеров</string>
+    <string name="game_pause">Пауза</string>
+    <string name="panel_label">Картинка %1$d. %2$s</string>
+    <string name="panel_selected">выбрана</string>
+    <string name="panel_pinned">прибита на месте</string>
+    <string name="panel_hinted">показана подсказкой</string>
+    <string name="panel_clash">не на месте</string>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_tell">Рассказать</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tell">Сказка уже по порядку. Нажми «Рассказать»!</string>
+    <string name="lesson_swap">Две картинки перепутаны: перетащи одну на другую.</string>
+    <string name="lesson_clues">Смотри на солнце: оно встаёт, поднимается, потом садится.</string>
+    <string name="lesson_stop">Если порядок не тот, гриот остановится и скажет почему.</string>
+    <string name="hint_ready">Всё сходится: пусть гриот расскажет!</string>
+    <string name="pinned_tap">Картинка прибита: она уже на своём месте.</string>
+    <string name="selected_tap">Нажми на другую картинку, чтобы поменять их местами.</string>
+    <string name="told_caption">«%1$s»</string>
+    <string name="upcoming">Сказка %1$d: %2$s</string>
+    <string name="feature_five">сказки из пяти картинок</string>
+    <string name="feature_no_pin">больше никаких прибитых картинок</string>
+    <string name="feature_six">сказки из шести картинок</string>
+    <string name="feature_seven">сказки из семи картинок</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Твоя игра сохраняется после каждого обмена.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">На главную</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Хорошо рассказано!</string>
+    <string name="win_title_1">Вот это история!</string>
+    <string name="win_title_2">Сказка сложилась!</string>
+    <string name="win_title_3">Браво, сказитель!</string>
+    <string name="win_title_4">А вот и развязка!</string>
+    <string name="win_title_5">Всё связалось!</string>
+    <string name="win_title_6">Чудесный вечер!</string>
+    <string name="win_title_7">Гриот аплодирует!</string>
+    <string name="win_praise_3">Без подсказок и без сбоев: идеально.</string>
+    <string name="win_praise_2">Ни одной подсказки: зоркий глаз.</string>
+    <string name="win_praise_1">Сказка сложилась, но не без помощи.</string>
+    <string name="win_chute">А развязка такая: «%1$s»</string>
+    <string name="win_chest_open">Сундук открыт! «%1$s» теперь в твоём сборнике.</string>
+    <string name="win_unlock">В следующей сказке: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Échec -->
+    <string name="lost_title">Гриот остановился!</string>
+    <string name="lost_fix">Исправить</string>
+    <string name="lost_restart">Начать заново</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Картинки маленькой сказки перемешаны. Перетащи одну на другую, чтобы поменять их местами.</string>
+    <string name="how_2">Время не идёт назад: разбитый кувшин не склеится, а солнце встаёт раньше, чем садится.</string>
+    <string name="how_3">Нажми «Рассказать»: если порядок верный, гриот расскажет сказку до самой развязки. Если нет — остановится и скажет, что не так.</string>
+    <string name="how_4">Отменять можно бесплатно и сколько угодно. Подсказка показывает две картинки не в том порядке.</string>
+    <string name="settings_fair">Здесь нет навязчивой рекламы, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Нажми ещё раз, чтобы стереть всё</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Recueil -->
+    <string name="album_title">Сборник сказок</string>
+    <string name="album_progress">%1$d / %2$d сказок</string>
+    <string name="album_locked">Откроется на сказке %1$d</string>
+    <string name="album_stamp_done">Сундук открыт</string>
+    <string name="album_stamp_todo">Сундук ещё впереди</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d сказка за пределами вечеров.</item>
+        <item quantity="few">И ещё %1$d сказки за пределами вечеров.</item>
+        <item quantity="many">И ещё %1$d сказок за пределами вечеров.</item>
+        <item quantity="other">И ещё %1$d сказки за пределами вечеров.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

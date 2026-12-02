@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Volver</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Seguir con el cuento %1$d</string>
+    <string name="home_daily_locked">Cuento del día desde el cuento %1$d</string>
+    <string name="home_daily_done">Cuento del día resuelto</string>
+    <string name="home_daily_pitch">Un cuento al día, el mismo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d cuento</item>
+        <item quantity="other">Cofre en %1$d cuentos</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Veillées de la route -->
+    <string name="stage_0">Veladas del patio</string>
+    <string name="stage_1">Veladas del mercado</string>
+    <string name="stage_2">Veladas del río</string>
+    <string name="stage_3">Veladas del campo</string>
+    <string name="stage_4">Veladas de la sabana</string>
+    <string name="stage_5">La gran velada</string>
+
+    <!-- Partie -->
+    <string name="game_level">Cuento %1$d</string>
+    <string name="game_daily">Cuento del día</string>
+    <string name="game_hard">Difícil</string>
+    <string name="game_beyond">Más allá de las veladas</string>
+    <string name="game_pause">Pausa</string>
+    <string name="panel_label">Imagen %1$d. %2$s</string>
+    <string name="panel_selected">elegida</string>
+    <string name="panel_pinned">clavada en su sitio</string>
+    <string name="panel_hinted">señalada por la pista</string>
+    <string name="panel_clash">no encaja</string>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_tell">Contar</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tell">El cuento ya está en orden. ¡Toca «Contar»!</string>
+    <string name="lesson_swap">Hay dos imágenes cambiadas: arrastra una sobre la otra.</string>
+    <string name="lesson_clues">Mira el sol: sale, sube y luego se pone.</string>
+    <string name="lesson_stop">Si el orden no encaja, el griot se detiene y te dice por qué.</string>
+    <string name="hint_ready">Todo encaja: ¡que el griot lo cuente!</string>
+    <string name="pinned_tap">Imagen clavada: ya está en su sitio.</string>
+    <string name="selected_tap">Toca otra imagen para intercambiarlas.</string>
+    <string name="told_caption">«%1$s»</string>
+    <string name="upcoming">Cuento %1$d: %2$s</string>
+    <string name="feature_five">cuentos de cinco imágenes</string>
+    <string name="feature_no_pin">ninguna imagen clavada</string>
+    <string name="feature_six">cuentos de seis imágenes</string>
+    <string name="feature_seven">cuentos de siete imágenes</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu partida se guarda, cambio a cambio.</string>
+    <string name="pause_resume">Seguir</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Bien contado!</string>
+    <string name="win_title_1">¡Menuda historia!</string>
+    <string name="win_title_2">¡El cuento cuadra!</string>
+    <string name="win_title_3">¡Bravo, cuentacuentos!</string>
+    <string name="win_title_4">¡Y llega el final!</string>
+    <string name="win_title_5">¡Todo encaja!</string>
+    <string name="win_title_6">¡Bonita velada!</string>
+    <string name="win_title_7">¡El griot aplaude!</string>
+    <string name="win_praise_3">Sin pistas ni relatos fallidos: perfecto.</string>
+    <string name="win_praise_2">Sin una sola pista: bien visto.</string>
+    <string name="win_praise_1">El cuento cuadra, con una ayudita.</string>
+    <string name="win_chute">Y el final: «%1$s»</string>
+    <string name="win_chest_open">¡Cofre abierto! «%1$s» se une a tu libro.</string>
+    <string name="win_unlock">En el próximo cuento: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Échec -->
+    <string name="lost_title">¡El griot se detiene!</string>
+    <string name="lost_fix">Corregir</string>
+    <string name="lost_restart">Empezar de nuevo</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo jugar</string>
+    <string name="how_1">Las imágenes de un cuentito están mezcladas. Arrastra una sobre otra para intercambiarlas.</string>
+    <string name="how_2">El tiempo no va hacia atrás: un cántaro roto no se recompone, y el sol sale antes de ponerse.</string>
+    <string name="how_3">Toca «Contar»: si el orden es correcto, el griot cuenta el cuento hasta el final. Si no, se detiene y dice qué no encaja.</string>
+    <string name="how_4">Deshacer es gratis y sin límite. La pista muestra dos imágenes en mal orden.</string>
+    <string name="settings_fair">Aquí no hay anuncios obligatorios, ni vidas, ni esperas, ni cuenta. Todo funciona sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Recueil -->
+    <string name="album_title">Libro de cuentos</string>
+    <string name="album_progress">%1$d / %2$d cuentos</string>
+    <string name="album_locked">Se abre en el cuento %1$d</string>
+    <string name="album_stamp_done">Cofre abierto</string>
+    <string name="album_stamp_todo">Cofre por ganar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d cuento ganado más allá de las veladas.</item>
+        <item quantity="other">Y %1$d cuentos ganados más allá de las veladas.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

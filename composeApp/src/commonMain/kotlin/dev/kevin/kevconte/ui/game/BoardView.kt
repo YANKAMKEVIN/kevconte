@@ -37,7 +37,6 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.IntOffset
 import dev.kevin.kevconte.domain.model.Status
 import dev.kevin.kevconte.domain.session.Hint
-import dev.kevin.kevconte.domain.text.Explain
 import dev.kevin.kevconte.game.GameEvent
 import dev.kevin.kevconte.game.GameUiState
 import dev.kevin.kevconte.game.Overlay
@@ -53,6 +52,7 @@ import dev.kevin.kevconte.scene.BoardScene
 import dev.kevin.kevconte.scene.Pt
 import dev.kevin.kevconte.ui.components.ConteIcons
 import dev.kevin.kevconte.ui.components.LocalAnimated
+import dev.kevin.kevconte.ui.text.rememberGriot
 import dev.kevin.kevconte.ui.theme.ConteColors
 import dev.kevin.kevconte.ui.theme.ConteTheme
 import dev.kevin.kevconte.ui.theme.Dimens
@@ -164,7 +164,7 @@ private fun SlotTarget(
     val density = LocalDensity.current
     val frame = g.slot(slot)
     val panel = state.game.level.story.panels[state.game.order[slot]]
-    val label = stringResource(Res.string.panel_label, slot + 1, Explain.describe(panel))
+    val label = stringResource(Res.string.panel_label, slot + 1, rememberGriot().describe(panel))
     val states =
         listOfNotNull(
             stringResource(Res.string.panel_selected).takeIf { mark == CardMark.SELECTED },

@@ -61,6 +61,7 @@ import dev.kevin.kevconte.ui.components.OutlinedText
 import dev.kevin.kevconte.ui.components.Panel
 import dev.kevin.kevconte.ui.components.ProgressPill
 import dev.kevin.kevconte.ui.text.label
+import dev.kevin.kevconte.ui.text.rememberGriot
 import dev.kevin.kevconte.ui.text.stageName
 import dev.kevin.kevconte.ui.text.victoryTitle
 import dev.kevin.kevconte.ui.theme.ConteColors
@@ -120,7 +121,7 @@ fun WinOverlay(
                     outlineWidth = Dimens.titleOutline,
                 )
                 Text(
-                    stringResource(Res.string.win_chute, overlay.chute),
+                    stringResource(Res.string.win_chute, rememberGriot().caption(overlay.chute)),
                     style = ConteTheme.type.bodyStrong.copy(color = ConteColors.White),
                     textAlign = TextAlign.Center,
                     maxLines = 3,

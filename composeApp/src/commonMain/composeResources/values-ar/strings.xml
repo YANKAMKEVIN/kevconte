@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">رجوع</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">تابع الحكاية %1$d</string>
+    <string name="home_daily_locked">حكاية اليوم بدءًا من الحكاية %1$d</string>
+    <string name="home_daily_done">حُلّت حكاية اليوم</string>
+    <string name="home_daily_pitch">حكاية كل يوم، هي نفسها للجميع</string>
+    <plurals name="stars">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="zero">الصندوق بعد %1$d حكاية</item>
+        <item quantity="one">الصندوق بعد حكاية واحدة</item>
+        <item quantity="two">الصندوق بعد حكايتين</item>
+        <item quantity="few">الصندوق بعد %1$d حكايات</item>
+        <item quantity="many">الصندوق بعد %1$d حكاية</item>
+        <item quantity="other">الصندوق بعد %1$d حكاية</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="zero">%1$d يوم على التوالي</item>
+        <item quantity="one">يوم واحد على التوالي</item>
+        <item quantity="two">يومان على التوالي</item>
+        <item quantity="few">%1$d أيام على التوالي</item>
+        <item quantity="many">%1$d يومًا على التوالي</item>
+        <item quantity="other">%1$d يوم على التوالي</item>
+    </plurals>
+
+    <!-- Veillées de la route -->
+    <string name="stage_0">سهرات الفناء</string>
+    <string name="stage_1">سهرات السوق</string>
+    <string name="stage_2">سهرات النهر</string>
+    <string name="stage_3">سهرات الحقول</string>
+    <string name="stage_4">سهرات البرّية</string>
+    <string name="stage_5">السهرة الكبرى</string>
+
+    <!-- Partie -->
+    <string name="game_level">الحكاية %1$d</string>
+    <string name="game_daily">حكاية اليوم</string>
+    <string name="game_hard">صعبة</string>
+    <string name="game_beyond">ما وراء السهرات</string>
+    <string name="game_pause">إيقاف مؤقت</string>
+    <string name="panel_label">الصورة %1$d. %2$s</string>
+    <string name="panel_selected">مختارة</string>
+    <string name="panel_pinned">مثبّتة في مكانها</string>
+    <string name="panel_hinted">أشار إليها التلميح</string>
+    <string name="panel_clash">ليست في مكانها</string>
+    <string name="tool_undo">تراجع</string>
+    <string name="tool_hint">تلميح</string>
+    <string name="tool_tell">احكِ</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tell">الحكاية مرتّبة من قبل. المس «احكِ»!</string>
+    <string name="lesson_swap">صورتان متبادلتان: اسحب إحداهما فوق الأخرى.</string>
+    <string name="lesson_clues">انظر إلى الشمس: تشرق، ثم تعلو، ثم تغرب.</string>
+    <string name="lesson_stop">إن اختلّ الترتيب، يتوقف الراوي ويخبرك بالسبب.</string>
+    <string name="hint_ready">كل شيء في مكانه: دع الراوي يحكي!</string>
+    <string name="pinned_tap">صورة مثبّتة: إنها في مكانها أصلًا.</string>
+    <string name="selected_tap">المس صورة أخرى لتبادل الصورتين.</string>
+    <string name="told_caption">«%1$s»</string>
+    <string name="upcoming">الحكاية %1$d: %2$s</string>
+    <string name="feature_five">حكايات من خمس صور</string>
+    <string name="feature_no_pin">لا صور مثبّتة بعد الآن</string>
+    <string name="feature_six">حكايات من ست صور</string>
+    <string name="feature_seven">حكايات من سبع صور</string>
+
+    <!-- Pause -->
+    <string name="pause_title">إيقاف مؤقت</string>
+    <string name="pause_saved">لعبتك محفوظة، تبديلًا بعد تبديل.</string>
+    <string name="pause_resume">تابع</string>
+    <string name="pause_restart">ابدأ من جديد</string>
+    <string name="pause_home">الرئيسية</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">أحسنت الحكي!</string>
+    <string name="win_title_1">يا لها من حكاية!</string>
+    <string name="win_title_2">الحكاية صحيحة!</string>
+    <string name="win_title_3">برافو أيها الحكواتي!</string>
+    <string name="win_title_4">وها هي الخاتمة!</string>
+    <string name="win_title_5">كل شيء يتسلسل!</string>
+    <string name="win_title_6">يا لها من سهرة جميلة!</string>
+    <string name="win_title_7">الراوي يصفّق!</string>
+    <string name="win_praise_3">بلا تلميح ولا حكي خاطئ: ممتاز.</string>
+    <string name="win_praise_2">ولا تلميح واحد: نظرة ثاقبة.</string>
+    <string name="win_praise_1">الحكاية صحيحة، مع قليل من المساعدة.</string>
+    <string name="win_chute">والخاتمة: «%1$s»</string>
+    <string name="win_chest_open">فُتح الصندوق! «%1$s» تنضم إلى مجموعتك.</string>
+    <string name="win_unlock">في الحكاية القادمة: %1$s.</string>
+    <string name="win_continue">متابعة</string>
+
+    <!-- Échec -->
+    <string name="lost_title">توقف الراوي!</string>
+    <string name="lost_fix">صحّح</string>
+    <string name="lost_restart">ابدأ من جديد</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_music">الموسيقى</string>
+    <string name="settings_sfx">المؤثرات الصوتية</string>
+    <string name="settings_haptics">الاهتزاز</string>
+    <string name="how_title">طريقة اللعب</string>
+    <string name="how_1">صور حكاية صغيرة مخلوطة. اسحب صورة فوق أخرى لتبادلهما.</string>
+    <string name="how_2">الزمن لا يعود إلى الوراء: الجرّة المكسورة لا تلتئم، والشمس تشرق قبل أن تغرب.</string>
+    <string name="how_3">المس «احكِ»: إن كان الترتيب صحيحًا، يحكي الراوي الحكاية حتى خاتمتها. وإلا توقف وقال ما الخلل.</string>
+    <string name="how_4">التراجع مجاني وبلا حدود. التلميح يُظهر صورتين في ترتيب خاطئ.</string>
+    <string name="settings_fair">هنا لا إعلانات مفروضة، ولا أرواح، ولا انتظار، ولا حساب. كل شيء يعمل دون اتصال.</string>
+    <string name="settings_reset">امسح تقدّمي</string>
+    <string name="settings_reset_confirm">المس مرة أخرى لمسح كل شيء</string>
+    <string name="settings_version">الإصدار %1$s</string>
+
+    <!-- Recueil -->
+    <string name="album_title">مجموعة الحكايات</string>
+    <string name="album_progress">%1$d / %2$d حكاية</string>
+    <string name="album_locked">تُفتح عند الحكاية %1$d</string>
+    <string name="album_stamp_done">صندوق مفتوح</string>
+    <string name="album_stamp_todo">صندوق للفوز به</string>
+    <plurals name="album_best_streak">
+        <item quantity="zero">أفضل سلسلة: %1$d يوم</item>
+        <item quantity="one">أفضل سلسلة: يوم واحد</item>
+        <item quantity="two">أفضل سلسلة: يومان</item>
+        <item quantity="few">أفضل سلسلة: %1$d أيام</item>
+        <item quantity="many">أفضل سلسلة: %1$d يومًا</item>
+        <item quantity="other">أفضل سلسلة: %1$d يوم</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="zero">و%1$d حكاية رُبحت فيما وراء السهرات.</item>
+        <item quantity="one">وحكاية واحدة رُبحت فيما وراء السهرات.</item>
+        <item quantity="two">وحكايتان رُبحتا فيما وراء السهرات.</item>
+        <item quantity="few">و%1$d حكايات رُبحت فيما وراء السهرات.</item>
+        <item quantity="many">و%1$d حكاية رُبحت فيما وراء السهرات.</item>
+        <item quantity="other">و%1$d حكاية رُبحت فيما وراء السهرات.</item>
+    </plurals>
+    <string name="settings_language">اللغة</string>
+    <string name="language_device">لغة الهاتف</string>
+</resources>

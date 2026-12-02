@@ -44,6 +44,7 @@ import dev.kevin.kevconte.ui.components.ConteIcons
 import dev.kevin.kevconte.ui.components.MenuScaffold
 import dev.kevin.kevconte.ui.components.ProgressPill
 import dev.kevin.kevconte.ui.scene.drawPanel
+import dev.kevin.kevconte.ui.text.rememberGriot
 import dev.kevin.kevconte.ui.text.stageName
 import dev.kevin.kevconte.ui.theme.ConteColors
 import dev.kevin.kevconte.ui.theme.ConteTheme
@@ -107,7 +108,8 @@ private fun Stage(card: StageCard) {
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
                     style = ConteTheme.type.label,
                 )
-                card.titles.forEach { Text("· $it", style = ConteTheme.type.caption) }
+                val griot = rememberGriot()
+                card.titles.forEach { Text("· ${griot.title(it)}", style = ConteTheme.type.caption) }
             } else {
                 Text(stringResource(Res.string.album_locked, card.index * Campaign.STAGE + 1), style = ConteTheme.type.label)
             }

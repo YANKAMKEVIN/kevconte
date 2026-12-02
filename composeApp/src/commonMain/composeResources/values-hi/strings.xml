@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">कहानी %1$d फिर शुरू करो</string>
+    <string name="home_daily_locked">आज की कहानी, कहानी %1$d से</string>
+    <string name="home_daily_done">आज की कहानी पूरी हुई</string>
+    <string name="home_daily_pitch">रोज़ एक कहानी, सबके लिए एक जैसी</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d सितारा</item>
+        <item quantity="other">%1$d सितारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d कहानी बाद संदूक</item>
+        <item quantity="other">%1$d कहानियों बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Veillées de la route -->
+    <string name="stage_0">आँगन की शामें</string>
+    <string name="stage_1">बाज़ार की शामें</string>
+    <string name="stage_2">नदी किनारे की शामें</string>
+    <string name="stage_3">खेतों की शामें</string>
+    <string name="stage_4">जंगल की शामें</string>
+    <string name="stage_5">बड़ी महफ़िल</string>
+
+    <!-- Partie -->
+    <string name="game_level">कहानी %1$d</string>
+    <string name="game_daily">आज की कहानी</string>
+    <string name="game_hard">कठिन</string>
+    <string name="game_beyond">शामों के उस पार</string>
+    <string name="game_pause">रुको</string>
+    <string name="panel_label">चित्र %1$d. %2$s</string>
+    <string name="panel_selected">चुना हुआ</string>
+    <string name="panel_pinned">अपनी जगह पर जड़ा हुआ</string>
+    <string name="panel_hinted">संकेत से दिखाया गया</string>
+    <string name="panel_clash">गड़बड़ है</string>
+    <string name="tool_undo">वापस लो</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_tell">सुनाओ</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tell">कहानी पहले से क्रम में है। “सुनाओ” दबाओ!</string>
+    <string name="lesson_swap">दो चित्र उलटे हैं: एक को दूसरे पर खींचो।</string>
+    <string name="lesson_clues">सूरज को देखो: वह उगता है, ऊपर चढ़ता है, फिर डूबता है।</string>
+    <string name="lesson_stop">अगर क्रम गड़बड़ हो, तो किस्सागो रुककर बताता है क्यों।</string>
+    <string name="hint_ready">सब ठीक बैठता है: किस्सागो से सुनवाओ!</string>
+    <string name="pinned_tap">जड़ा हुआ चित्र: यह पहले से अपनी जगह पर है।</string>
+    <string name="selected_tap">अदला-बदली के लिए दूसरा चित्र छुओ।</string>
+    <string name="told_caption">“%1$s”</string>
+    <string name="upcoming">कहानी %1$d: %2$s</string>
+    <string name="feature_five">पाँच चित्रों वाली कहानियाँ</string>
+    <string name="feature_no_pin">अब कोई जड़ा हुआ चित्र नहीं</string>
+    <string name="feature_six">छह चित्रों वाली कहानियाँ</string>
+    <string name="feature_seven">सात चित्रों वाली कहानियाँ</string>
+
+    <!-- Pause -->
+    <string name="pause_title">रुको</string>
+    <string name="pause_saved">तुम्हारा खेल हर अदला-बदली के साथ सहेजा जाता है।</string>
+    <string name="pause_resume">फिर शुरू करो</string>
+    <string name="pause_restart">दोबारा शुरू करो</string>
+    <string name="pause_home">मुख्य पृष्ठ</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">क्या ख़ूब सुनाया!</string>
+    <string name="win_title_1">क्या कहानी है!</string>
+    <string name="win_title_2">कहानी सही बैठी!</string>
+    <string name="win_title_3">शाबाश, कहानीकार!</string>
+    <string name="win_title_4">और आया अंत!</string>
+    <string name="win_title_5">सब कुछ जुड़ गया!</string>
+    <string name="win_title_6">कितनी सुंदर शाम!</string>
+    <string name="win_title_7">किस्सागो ताली बजाता है!</string>
+    <string name="win_praise_3">न कोई संकेत, न कोई चूक: एकदम सही।</string>
+    <string name="win_praise_2">एक भी संकेत नहीं: बढ़िया नज़र।</string>
+    <string name="win_praise_1">कहानी सही बैठी, थोड़ी मदद के साथ।</string>
+    <string name="win_chute">और अंत: “%1$s”</string>
+    <string name="win_chest_open">संदूक खुला! “%1$s” तुम्हारे संग्रह में जुड़ गई।</string>
+    <string name="win_unlock">अगली कहानी में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ो</string>
+
+    <!-- Échec -->
+    <string name="lost_title">किस्सागो रुक गया!</string>
+    <string name="lost_fix">ठीक करो</string>
+    <string name="lost_restart">दोबारा शुरू करो</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">एक छोटी कहानी के चित्र मिला दिए गए हैं। अदला-बदली के लिए एक को दूसरे पर खींचो।</string>
+    <string name="how_2">समय पीछे नहीं चलता: टूटा मटका फिर नहीं जुड़ता, और सूरज डूबने से पहले उगता है।</string>
+    <string name="how_3">“सुनाओ” दबाओ: अगर क्रम सही है, तो किस्सागो कहानी अंत तक सुनाता है। नहीं तो वह रुककर बताता है कि क्या गड़बड़ है।</string>
+    <string name="how_4">वापस लेना मुफ़्त है और असीमित है। संकेत ग़लत क्रम वाले दो चित्र दिखाता है।</string>
+    <string name="settings_fair">यहाँ न ज़बरदस्ती के विज्ञापन हैं, न जानें, न इंतज़ार, न खाता। सब कुछ बिना इंटरनेट के चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाओ</string>
+    <string name="settings_reset_confirm">सब कुछ मिटाने के लिए फिर से छुओ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Recueil -->
+    <string name="album_title">कहानियों का संग्रह</string>
+    <string name="album_progress">%1$d / %2$d कहानियाँ</string>
+    <string name="album_locked">कहानी %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">संदूक खुला</string>
+    <string name="album_stamp_todo">संदूक जीतना बाक़ी</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबी लड़ी: %1$d दिन</item>
+        <item quantity="other">सबसे लंबी लड़ी: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और शामों के उस पार जीती गई %1$d कहानी।</item>
+        <item quantity="other">और शामों के उस पार जीती गई %1$d कहानियाँ।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

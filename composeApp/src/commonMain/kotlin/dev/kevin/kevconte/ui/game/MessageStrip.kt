@@ -29,7 +29,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import dev.kevin.kevconte.domain.session.Hint
-import dev.kevin.kevconte.domain.text.Explain
 import dev.kevin.kevconte.game.GameUiState
 import dev.kevin.kevconte.resources.Res
 import dev.kevin.kevconte.resources.hint_ready
@@ -39,6 +38,7 @@ import dev.kevin.kevconte.resources.told_caption
 import dev.kevin.kevconte.resources.upcoming
 import dev.kevin.kevconte.ui.components.ConteIcons
 import dev.kevin.kevconte.ui.text.label
+import dev.kevin.kevconte.ui.text.rememberGriot
 import dev.kevin.kevconte.ui.text.text
 import dev.kevin.kevconte.ui.theme.ConteColors
 import dev.kevin.kevconte.ui.theme.ConteTheme
@@ -119,12 +119,13 @@ private fun messageFor(
         }
     }
     val panels = state.game.level.story.panels
+    val griot = rememberGriot()
     return when {
         told != null && told in state.game.order.indices ->
-            Message(stringResource(Res.string.told_caption, panels[state.game.order[told]].caption), Tone.TOLD, null)
-        hint is Hint.Explain -> Message(Explain.hint(hint.contradiction), Tone.ADVICE, ConteIcons.Hint)
+            Message(stringResource(Res.string.told_caption, griot.caption(panels[state.game.order[told]].caption)), Tone.TOLD, null)
+        hint is Hint.Explain -> Message(griot.hint(hint.contradiction), Tone.ADVICE, ConteIcons.Hint)
         hint == Hint.Ready -> Message(stringResource(Res.string.hint_ready), Tone.ADVICE, ConteIcons.Hint)
-        clash != null -> Message(Explain.stop(clash), Tone.WARNING, null)
+        clash != null -> Message(griot.stop(clash), Tone.WARNING, null)
         pinnedShown -> Message(stringResource(Res.string.pinned_tap), Tone.WARNING, ConteIcons.Lock)
         state.selected != null -> Message(stringResource(Res.string.selected_tap), Tone.INFO, null)
         lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)

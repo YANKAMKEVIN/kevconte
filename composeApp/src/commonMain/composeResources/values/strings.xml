@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_title">Conte en\ndésordre</string>
+    <string name="app_title" translatable="false">Conte en\ndésordre</string>
     <string name="back">Retour</string>
 
     <!-- Accueil -->
@@ -117,4 +117,6 @@
         <item quantity="one">Et %1$d conte gagné au-delà des veillées.</item>
         <item quantity="other">Et %1$d contes gagnés au-delà des veillées.</item>
     </plurals>
+    <string name="settings_language">Langue</string>
+    <string name="language_device">Langue du téléphone</string>
 </resources>

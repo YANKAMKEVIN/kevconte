@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">کہانی %1$d دوبارہ شروع کرو</string>
+    <string name="home_daily_locked">آج کی کہانی، کہانی %1$d سے</string>
+    <string name="home_daily_done">آج کی کہانی مکمل</string>
+    <string name="home_daily_pitch">روز ایک کہانی، سب کے لیے ایک جیسی</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d کہانی بعد صندوق</item>
+        <item quantity="other">%1$d کہانیوں بعد صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Veillées de la route -->
+    <string name="stage_0">آنگن کی شامیں</string>
+    <string name="stage_1">بازار کی شامیں</string>
+    <string name="stage_2">دریا کنارے کی شامیں</string>
+    <string name="stage_3">کھیتوں کی شامیں</string>
+    <string name="stage_4">جنگل کی شامیں</string>
+    <string name="stage_5">بڑی محفل</string>
+
+    <!-- Partie -->
+    <string name="game_level">کہانی %1$d</string>
+    <string name="game_daily">آج کی کہانی</string>
+    <string name="game_hard">مشکل</string>
+    <string name="game_beyond">شاموں کے اُس پار</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="panel_label">تصویر %1$d۔ %2$s</string>
+    <string name="panel_selected">چنی ہوئی</string>
+    <string name="panel_pinned">اپنی جگہ پر جڑی ہوئی</string>
+    <string name="panel_hinted">اشارے سے دکھائی گئی</string>
+    <string name="panel_clash">گڑبڑ ہے</string>
+    <string name="tool_undo">واپس لو</string>
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_tell">سناؤ</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_tell">کہانی پہلے سے ترتیب میں ہے۔ “سناؤ” دباؤ!</string>
+    <string name="lesson_swap">دو تصویریں الٹی ہیں: ایک کو دوسری پر کھینچو۔</string>
+    <string name="lesson_clues">سورج کو دیکھو: وہ نکلتا ہے، اوپر چڑھتا ہے، پھر ڈوبتا ہے۔</string>
+    <string name="lesson_stop">اگر ترتیب گڑبڑ ہو تو داستان گو رک کر بتاتا ہے کیوں۔</string>
+    <string name="hint_ready">سب ٹھیک بیٹھتا ہے: داستان گو سے سنواؤ!</string>
+    <string name="pinned_tap">جڑی ہوئی تصویر: یہ پہلے سے اپنی جگہ پر ہے۔</string>
+    <string name="selected_tap">ادلا بدلی کے لیے دوسری تصویر چھوؤ۔</string>
+    <string name="told_caption">“%1$s”</string>
+    <string name="upcoming">کہانی %1$d: %2$s</string>
+    <string name="feature_five">پانچ تصویروں والی کہانیاں</string>
+    <string name="feature_no_pin">اب کوئی جڑی ہوئی تصویر نہیں</string>
+    <string name="feature_six">چھ تصویروں والی کہانیاں</string>
+    <string name="feature_seven">سات تصویروں والی کہانیاں</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">تمہارا کھیل ہر ادلا بدلی کے ساتھ محفوظ ہوتا ہے۔</string>
+    <string name="pause_resume">دوبارہ شروع کرو</string>
+    <string name="pause_restart">نئے سرے سے شروع کرو</string>
+    <string name="pause_home">مرکزی صفحہ</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">کیا خوب سنایا!</string>
+    <string name="win_title_1">کیا کہانی ہے!</string>
+    <string name="win_title_2">کہانی ٹھیک بیٹھی!</string>
+    <string name="win_title_3">شاباش، قصہ گو!</string>
+    <string name="win_title_4">اور آ گیا انجام!</string>
+    <string name="win_title_5">سب کچھ جڑ گیا!</string>
+    <string name="win_title_6">کتنی پیاری شام!</string>
+    <string name="win_title_7">داستان گو تالیاں بجاتا ہے!</string>
+    <string name="win_praise_3">نہ کوئی اشارہ، نہ کوئی چوک: بالکل ٹھیک۔</string>
+    <string name="win_praise_2">ایک بھی اشارہ نہیں: کیا نظر ہے۔</string>
+    <string name="win_praise_1">کہانی ٹھیک بیٹھی، تھوڑی مدد کے ساتھ۔</string>
+    <string name="win_chute">اور انجام: “%1$s”</string>
+    <string name="win_chest_open">صندوق کھل گیا! “%1$s” تمہارے مجموعے میں شامل ہو گئی۔</string>
+    <string name="win_unlock">اگلی کہانی میں: %1$s۔</string>
+    <string name="win_continue">آگے بڑھو</string>
+
+    <!-- Échec -->
+    <string name="lost_title">داستان گو رک گیا!</string>
+    <string name="lost_fix">ٹھیک کرو</string>
+    <string name="lost_restart">نئے سرے سے شروع کرو</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">صوتی اثرات</string>
+    <string name="settings_haptics">تھرتھراہٹ</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">ایک چھوٹی کہانی کی تصویریں ملا دی گئی ہیں۔ ادلا بدلی کے لیے ایک کو دوسری پر کھینچو۔</string>
+    <string name="how_2">وقت پیچھے نہیں چلتا: ٹوٹا مٹکا پھر نہیں جڑتا، اور سورج ڈوبنے سے پہلے نکلتا ہے۔</string>
+    <string name="how_3">“سناؤ” دباؤ: اگر ترتیب درست ہے تو داستان گو کہانی انجام تک سناتا ہے۔ ورنہ وہ رک کر بتاتا ہے کہ کیا گڑبڑ ہے۔</string>
+    <string name="how_4">واپس لینا مفت اور لامحدود ہے۔ اشارہ غلط ترتیب والی دو تصویریں دکھاتا ہے۔</string>
+    <string name="settings_fair">یہاں نہ زبردستی کے اشتہار ہیں، نہ جانیں، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ انٹرنیٹ کے بغیر چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹاؤ</string>
+    <string name="settings_reset_confirm">سب کچھ مٹانے کے لیے دوبارہ چھوؤ</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Recueil -->
+    <string name="album_title">کہانیوں کا مجموعہ</string>
+    <string name="album_progress">%1$d / %2$d کہانیاں</string>
+    <string name="album_locked">کہانی %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">صندوق کھلا</string>
+    <string name="album_stamp_todo">صندوق جیتنا باقی</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">سب سے لمبا سلسلہ: %1$d دن</item>
+        <item quantity="other">سب سے لمبا سلسلہ: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">اور شاموں کے اُس پار جیتی گئی %1$d کہانی۔</item>
+        <item quantity="other">اور شاموں کے اُس پار جیتی گئی %1$d کہانیاں۔</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>

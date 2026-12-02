@@ -2,18 +2,22 @@ package dev.kevin.kevconte.domain.generator
 
 import dev.kevin.kevconte.domain.model.ActorKind
 import dev.kevin.kevconte.domain.model.Backdrop
+import dev.kevin.kevconte.domain.model.Caption
 import dev.kevin.kevconte.domain.model.Face
 import dev.kevin.kevconte.domain.model.Pose
 import dev.kevin.kevconte.domain.model.Story
 import dev.kevin.kevconte.domain.model.ThingKind
+import dev.kevin.kevconte.domain.model.Title
 import dev.kevin.kevconte.domain.story.StoryBuilder
-import dev.kevin.kevconte.domain.story.conte
+import dev.kevin.kevconte.domain.story.generated
+import dev.kevin.kevconte.domain.text.Lexicon
 import dev.kevin.kit.random.Mulberry32
 
 /**
  * Générateur de contes reproductible (même graine, même conte) pour la route sans fin et le conte du jour.
  * Il choisit un décor, deux personnages et quelques objets, puis fait avancer une seule chose par vignette :
- * l'ordre est donc unique par construction (et vérifié par les tests).
+ * l'ordre est donc unique par construction (et vérifié par les tests). Titres et phrases sont des données
+ * ([Title.Generated], [Caption]) : chaque langue les met en mots.
  */
 object StoryGenerator {
     private val TRACKS =
@@ -47,8 +51,8 @@ object StoryGenerator {
         val steps = interleave(kinds, withSun, panels - 1, rng)
         val hero = PEOPLE[rng.nextInt(PEOPLE.size)]
         val friend = (PEOPLE - hero + ANIMALS)[rng.nextInt(PEOPLE.size - 1 + ANIMALS.size)]
-        val title = "${GenTexts.TITLES[rng.nextInt(GenTexts.TITLES.size)]} ${GenTexts.of(backdrop)}"
-        return conte(title, backdrop) {
+        val title = Title.Generated(rng.nextInt(Lexicon.TITLES), backdrop)
+        return generated(title, backdrop) {
             sky(
                 if (withSun) {
                     0
@@ -61,7 +65,7 @@ object StoryGenerator {
             actor(hero, HERO_X, Pose.DEBOUT, Face.CONTENT, 1)
             actor(friend, FRIEND_X, Pose.DEBOUT, Face.CONTENT, -1)
             kinds.forEachIndexed { i, kind -> thing(kind, slotX(i, kinds.size), lift = if (kind == ThingKind.GLACE) GLACE_LIFT else 0f) }
-            beat(GenTexts.opening(backdrop, hero, friend))
+            beat(Caption.Opening(backdrop, hero, friend))
             val reached = HashMap<ThingKind, Int>()
             var sky = 0
             steps.forEachIndexed { i, kind ->
@@ -90,8 +94,8 @@ object StoryGenerator {
     ): List<ThingKind> {
         val pool = TRACKS.toMutableList()
         val chosen = ArrayList<ThingKind>()
-        while (chosen.sumOf { it.states.size - 1 } < steps || chosen.isEmpty()) {
-            val rich = if (chosen.size >= MAX_THINGS - 1) pool.maxBy { it.states.size } else pool[rng.nextInt(pool.size)]
+        while (chosen.sumOf { it.states - 1 } < steps || chosen.isEmpty()) {
+            val rich = if (chosen.size >= MAX_THINGS - 1) pool.maxBy { it.states } else pool[rng.nextInt(pool.size)]
             chosen += rich
             pool -= rich
         }
@@ -105,7 +109,7 @@ object StoryGenerator {
         steps: Int,
         rng: Mulberry32,
     ): List<ThingKind> {
-        val left = kinds.associateWith { it.states.size - 1 }.toMutableMap()
+        val left = kinds.associateWith { it.states - 1 }.toMutableMap()
         if (withSun) left[ThingKind.SOLEIL] = SUN_STEPS
         val out = ArrayList<ThingKind>()
         while (out.size < steps) {
@@ -124,10 +128,7 @@ object StoryGenerator {
         backdrop: Backdrop,
         last: Boolean,
         rng: Mulberry32,
-    ): String {
-        val text = GenTexts.step(kind, state, actor, backdrop)
-        return if (last) "$text ${GenTexts.ENDINGS[rng.nextInt(GenTexts.ENDINGS.size)]}" else text
-    }
+    ): Caption = Caption.Step(kind, state, actor, backdrop, if (last) rng.nextInt(Lexicon.ENDINGS) else null)
 
     /** L'acteur du changement s'approche de l'objet ; l'autre change d'attitude. */
     @Suppress("LongParameterList")

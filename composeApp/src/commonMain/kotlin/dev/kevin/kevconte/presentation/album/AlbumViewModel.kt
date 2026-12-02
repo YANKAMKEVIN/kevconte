@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.kevin.kevconte.domain.campaign.Campaign
 import dev.kevin.kevconte.domain.model.Progress
+import dev.kevin.kevconte.domain.model.Title
 import dev.kevin.kevconte.domain.usecase.ObserveProgressUseCase
 import dev.kevin.kevconte.presentation.navigation.AppNavigator
 import kotlinx.coroutines.flow.SharingStarted
@@ -22,7 +23,7 @@ data class StageCard(
     /** Veillée en cours. */
     val current: Boolean,
     /** Titres des contes gagnés, dans l'ordre. */
-    val titles: List<String> = emptyList(),
+    val titles: List<Title> = emptyList(),
 )
 
 data class AlbumUiState(

@@ -3,21 +3,22 @@ package dev.kevin.kevconte.domain.model
 /** Décor d'une histoire : chaque vignette d'un même conte se passe au même endroit. */
 enum class Backdrop { COUR, MARCHE, CHAMP, RIVIERE, BROUSSE, ECOLE }
 
-/** Les personnages de la bibliothèque : des enfants, des grands, des bêtes. [person] : humain (sinon animal). */
+/**
+ * Les personnages de la bibliothèque : des enfants, des grands, des bêtes. [person] : humain (sinon animal).
+ * Leurs noms sont dans les lexiques de chaque langue.
+ */
 enum class ActorKind(
-    val label: String,
     val person: Boolean,
-    val feminine: Boolean,
 ) {
-    AWA("Awa", true, true),
-    KOFI("Kofi", true, false),
-    MAMIE("Mamie Adjoa", true, true),
-    MOUSSA("Tonton Moussa", true, false),
-    CHEVRE("la chèvre", false, true),
-    POULE("la poule", false, true),
-    CHIEN("le chien", false, false),
-    SINGE("le singe", false, false),
-    CHAT("le chat", false, false),
+    AWA(true),
+    KOFI(true),
+    MAMIE(true),
+    MOUSSA(true),
+    CHEVRE(false),
+    POULE(false),
+    CHIEN(false),
+    SINGE(false),
+    CHAT(false),
 }
 
 /** Attitude d'un personnage (purement décorative : elle ne prouve rien sur l'ordre). */
@@ -39,41 +40,32 @@ data class Actor(
 )
 
 /**
- * Les objets de la bibliothèque et leurs états, dans l'ordre où le temps les fait passer.
+ * Les objets de la bibliothèque, avec le nombre d'états ([states]) que le temps leur fait traverser, dans l'ordre.
  * Un objet [monotone] ne revient jamais en arrière : c'est ce qui prouve l'ordre des vignettes.
- * [noun] et [pronoun] servent aux phrases d'explication, [states] sont des attributs (« le canari est fêlé »),
- * [rule] est la règle de bon sens qu'on rappelle au joueur.
+ * Leurs noms, leurs états en mots et la règle de bon sens qu'on rappelle au joueur sont dans les lexiques.
  */
 enum class ThingKind(
-    val noun: String,
-    val pronoun: String,
-    val states: List<String>,
-    val rule: String,
+    val states: Int,
     val monotone: Boolean = true,
 ) {
-    SOLEIL("le soleil", "il", listOf("levant", "haut dans le ciel", "couchant", "couché"), "Le soleil se lève, monte, puis se couche."),
-    CANARI("le canari", "il", listOf("entier", "fêlé", "cassé"), "Un canari cassé ne se recolle pas tout seul."),
-    OEUF("l'œuf", "il", listOf("entier", "fêlé", "éclos"), "Un œuf éclos ne se referme pas."),
-    MANGUE("la mangue", "elle", listOf("entière", "croquée", "dévorée"), "Une mangue croquée ne repousse pas."),
-    MANGUIER(
-        "le manguier",
-        "il",
-        listOf("chargé de trois mangues", "chargé de deux mangues", "chargé d'une mangue", "sans mangue"),
-        "Une mangue cueillie ne retourne pas sur l'arbre.",
-    ),
-    PANIER("le panier", "il", listOf("vide", "à moitié plein", "plein"), "Le panier se remplit au fil de la cueillette."),
-    PLANTE("la plante", "elle", listOf("tout juste semée", "en pousse", "en fleur"), "Une plante grandit, elle ne rapetisse pas."),
-    FEU("le feu", "il", listOf("pas encore allumé", "en flammes", "en braises"), "Les braises viennent après les flammes."),
-    PLAT("le plat", "il", listOf("plein", "entamé", "vide"), "Ce qui est mangé ne revient pas dans le plat."),
-    CERF_VOLANT("le cerf-volant", "il", listOf("en pièces", "monté", "dans le ciel"), "On monte un cerf-volant avant de le faire voler."),
-    CADEAU("le cadeau", "il", listOf("emballé", "ouvert"), "Un cadeau ouvert ne se remballe pas tout seul."),
-    BALLON("le ballon", "il", listOf("gonflé", "crevé"), "Un ballon crevé ne se regonfle pas tout seul."),
-    GLACE("la glace", "elle", listOf("entière", "fondante", "fondue"), "Au soleil, la glace fond ; elle ne regèle pas."),
-    TISSU("le tissu", "il", listOf("en coupon", "coupé", "cousu"), "Le tailleur coupe le tissu avant de le coudre."),
-    BOUGIE("la bougie", "elle", listOf("neuve", "à moitié fondue", "consumée"), "Une bougie raccourcit en brûlant."),
-    TAMBOUR("le tambour", "il", listOf("posé"), "", monotone = false),
-    TABOURET("le tabouret", "il", listOf("posé"), "", monotone = false),
-    CALEBASSE("la calebasse", "elle", listOf("posée"), "", monotone = false),
+    SOLEIL(4),
+    CANARI(3),
+    OEUF(3),
+    MANGUE(3),
+    MANGUIER(4),
+    PANIER(3),
+    PLANTE(3),
+    FEU(3),
+    PLAT(3),
+    CERF_VOLANT(3),
+    CADEAU(2),
+    BALLON(2),
+    GLACE(3),
+    TISSU(3),
+    BOUGIE(3),
+    TAMBOUR(1, monotone = false),
+    TABOURET(1, monotone = false),
+    CALEBASSE(1, monotone = false),
 }
 
 /** Un objet dans une vignette : [x] est son centre (0..1), [lift] sa hauteur au-dessus du sol (0..1 de la hauteur). */
@@ -89,12 +81,12 @@ data class Panel(
     val sky: Int,
     val actors: List<Actor>,
     val things: List<Thing>,
-    val caption: String,
+    val caption: Caption,
 )
 
 /** Un conte : ses vignettes dans le bon ordre ; la dernière porte la chute. */
 data class Story(
-    val title: String,
+    val title: Title,
     val backdrop: Backdrop,
     val panels: List<Panel>,
 ) {

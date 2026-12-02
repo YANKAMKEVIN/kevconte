@@ -46,6 +46,7 @@ import dev.kevin.kevconte.ui.components.ButtonStyle
 import dev.kevin.kevconte.ui.components.ConteIcons
 import dev.kevin.kevconte.ui.components.RoundIconButton
 import dev.kevin.kevconte.ui.components.pulse
+import dev.kevin.kevconte.ui.text.rememberGriot
 import dev.kevin.kevconte.ui.theme.ConteColors
 import dev.kevin.kevconte.ui.theme.ConteTheme
 import dev.kevin.kevconte.ui.theme.Dimens
@@ -78,7 +79,12 @@ fun GameTopBar(
                 style = ConteTheme.type.heading,
                 modifier = Modifier.semantics { heading() },
             )
-            Text(state.game.level.story.title, style = ConteTheme.type.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(
+                rememberGriot().title(state.game.level.story.title),
+                style = ConteTheme.type.label,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         val mode = state.mode
         if (mode is GameMode.Route && Campaign.isHard(mode.number)) {

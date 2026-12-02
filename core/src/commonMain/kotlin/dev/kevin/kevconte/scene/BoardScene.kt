@@ -11,9 +11,11 @@ data class Timing(
     val tellStepMs: Long = 380,
     val chuteMs: Long = 650,
     val flashMs: Long = 900,
+    /** Frise résolue laissée à l'écran, récit fini, avant la fenêtre de victoire. */
+    val solvedHoldMs: Long = 900,
 ) {
     companion object {
-        val INSTANT = Timing(0, 0, 0, 0, 0, 0, 0)
+        val INSTANT = Timing(0, 0, 0, 0, 0, 0, 0, 0)
     }
 }
 

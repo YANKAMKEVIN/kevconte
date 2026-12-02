@@ -361,4 +361,19 @@ class GameControllerTest {
             assertNull(repo.progress.value.daily.run)
             assertEquals(8, repo.progress.value.level)
         }
+
+    @Test
+    fun `la frise resolue reste a l'ecran un instant avant la fenetre de victoire`() =
+        runTest {
+            val c = controller(GameMode.Route(1), timing = Timing())
+            c.onEvent(GameEvent.TellClicked)
+            runCurrent()
+            advanceTimeBy(c.scene.settleAt - currentTime + 1)
+            runCurrent()
+            // Récit fini : la frise résolue reste seule à l'écran un moment.
+            assertEquals(Overlay.None, c.state.value.overlay)
+            advanceTimeBy(Timing().solvedHoldMs)
+            runCurrent()
+            assertIs<Overlay.Won>(c.state.value.overlay)
+        }
 }

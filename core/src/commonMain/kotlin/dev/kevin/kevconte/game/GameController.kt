@@ -161,7 +161,8 @@ class GameController(
                 play(scene.tell(level.size - 1, true, deps.clock()))
                 save()
                 mutable.update { snapshot(it).copy(selected = null, hint = null, clash = null, pinned = null) }
-                conclude { won() }
+                // Victoire : on savoure la frise résolue un instant avant que la fenêtre ne la recouvre.
+                conclude(deps.timing.solvedHoldMs) { won() }
             }
             is TellResult.Wrong -> {
                 val c = result.contradiction
@@ -247,11 +248,14 @@ class GameController(
     }
 
     /** Présente l'issue une fois le récit du griot terminé. */
-    private fun conclude(show: () -> Unit) {
+    private fun conclude(
+        holdMs: Long = 0,
+        show: () -> Unit,
+    ) {
         outcome?.cancel()
         outcome =
             scope.launch {
-                delay((scene.settleAt - deps.clock()).coerceAtLeast(0))
+                delay((scene.settleAt - deps.clock()).coerceAtLeast(0) + holdMs)
                 show()
             }
     }
